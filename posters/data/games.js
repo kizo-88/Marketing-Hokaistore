@@ -39,6 +39,8 @@ window.GAMES = {
     packTitle: "JOKI RANK",
     packBig: "PUSH RANK",
     packSub: "PRICE PER RANK · MLBB",
+    packCap: "STAR BY STAR · ORDER ON WHATSAPP",
+    packNote: "Price is per rank tier unless marked per star. Send your current rank and target on WhatsApp for a quote.",
     // name / detail / price / unit
     packages: [
       { name: "Grandmaster → Epic", detail: "RM0.20 / star", price: "RM5" },
