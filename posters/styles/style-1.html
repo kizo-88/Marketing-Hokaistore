@@ -59,9 +59,22 @@ body{background:#222;width:1080px;height:1350px;overflow:hidden}
 .dense.full .crow{border-bottom-width:.8px}
 .crow.hot{background:#e1251b;color:#fff;padding:0 6px}.crow.hot .nm,.crow.hot .pr{color:#fff}
 .cgrp{display:flex;align-items:flex-end;font-family:Oswald;font-weight:600;color:#e1251b;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #e1251b}
+/* news */
+.npanel{background:#111;overflow:hidden;box-shadow:8px 10px 18px rgba(0,0,0,.35)}
+.npanel .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.2)}
+.npanel .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ntag{font-family:Anton;letter-spacing:2px;color:#f3f2ef;background:#e1251b;padding:6px 16px 4px}
+.nsub{font-family:'Bodoni Moda';font-weight:700;font-style:italic;color:#e1251b;white-space:nowrap}
+.ntab{width:100%;border-collapse:collapse;font-family:Oswald}
+.ntab th{font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;color:#e1251b;text-align:left;border-bottom:2px solid #e1251b;padding:6px 8px}
+.ntab td{font-size:20px;border-bottom:1px solid #111;padding:4px 8px;color:#141a2a}
+.ntab td.b{font-family:Anton;font-size:26px}
+.ntab td.s{font-family:'Libre Caslon Text';font-size:15px;color:#444}
+.nbox{border:1.5px solid #111;background:rgba(243,242,239,.9);padding:12px 14px;text-align:center}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -134,6 +147,55 @@ front(g,b){
     <div class="qr" style="width:96px"><img src="${b.qr}"></div></div>
   <div class="abs z" style="right:40px;top:1120px">${brand(b)}</div>
   <div class="abs formula" style="left:700px;top:1010px">ñ_FD = 1/(e^(β(ε−μ))+1)</div>`;
+},
+news(g,b){
+  const q=new URLSearchParams(location.search), n=window.NEWS.find(x=>x.id===q.get('id'))||window.NEWS[0];
+  const idx=window.NEWS.indexOf(n)+1, src=f=>'../assets/news/'+f;
+  let body;
+  if(n.table){
+    const t=n.table;
+    body=`<div class="abs" style="left:130px;top:372px;width:910px;background:rgba(243,242,239,.88)">
+      <table class="ntab"><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>
+      ${t.rows.map(r=>`<tr><td class="b" style="font-size:22px">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="s">${r[3]}</td><td class="b">${r[4]}</td><td class="b red">${r[5]}</td></tr>`).join('')}</table>
+      <div class="cgrp" style="font-size:17px;margin:22px 0 10px;height:30px">After the 52-draw plan</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">${t.after.map(a=>`<div class="nbox">
+        <div class="cap" style="font-size:15px">${a[0]} · ${a[1]}</div>
+        <div style="font-family:Anton;font-size:52px;line-height:1.05">${a[2]} <span style="font-size:20px;font-family:Oswald">DRAWS</span></div>
+        <div style="font:italic 14px 'Libre Caslon Text';color:#555">${a[3]}</div>
+        <div style="font-family:Anton;font-size:26px;color:#e1251b;border-top:1px solid #111;margin-top:8px;padding-top:6px">= ${a[4]} ◆/COA</div></div>`).join('')}</div></div>
+      <div class="abs circ" style="left:884px;top:128px;width:150px;height:150px"><img src="${src(n.art)}" style="object-position:50% 30%;transform:scale(2.6);transform-origin:50% 28%"></div>`;
+  }else{
+    body=`<div class="abs dot-box" style="left:150px;top:392px;width:910px;height:720px"></div>
+      <div class="abs npanel" style="left:130px;top:372px;width:910px;height:720px"><img class="bg" src="${src(n.img)}"><img class="fg" src="${src(n.img)}" style="object-fit:${n.cover?'cover':'contain'};object-position:${n.fit||'50% 50%'}"></div>
+      <div class="abs label z" style="left:148px;top:340px;font-size:22px">FIG. ${H.pad(idx)}<b style="width:40px"></b>${n.tag}</div>`;
+  }
+  return `${frame()}
+  ${orbits([[880,250,210],[240,1000,230],[620,160,150]],[[700,95,'112.026.012'],[1010,420,''],[360,1180,'']])}
+  <div class="abs dash-h" style="top:330px"></div><div class="abs dash-v" style="left:820px;bottom:auto;height:330px"></div>
+  <div class="abs" style="left:140px;top:66px;font-size:17px">${n.kicker}</div>
+  <div class="abs giant" id="ntitle" style="left:126px;top:96px;font-size:230px;transform:scaleX(.53);white-space:nowrap">${n.title}</div>
+  <div class="abs nsub" id="nsub" style="left:140px;top:282px;font-size:30px">${n.sub}</div>
+  <div class="abs ntag z" style="right:60px;top:70px;font-size:26px">${n.tag}</div>
+  ${n.table?'':`<div class="abs num" style="right:60px;top:122px;font-size:96px">${H.pad(idx)}</div>`}
+  <div class="abs jp" style="left:1010px;top:240px;font-size:22px;letter-spacing:3px">${n.jp||''}</div>
+  ${body}
+  <div class="abs para" style="left:130px;top:${n.table?1110:1104}px;width:660px;font-size:15px;line-height:1.45;text-align:left;z-index:3;background:#f3f2ef;padding:2px 6px 0 0">
+    <p>${n.caption}${n.credit?` <i style="color:#777">${n.credit}.</i>`:''}</p></div>
+  <div class="abs rubble" style="height:200px"></div>
+  <div class="abs z" style="left:130px;top:1196px;color:#f3f2ef;font-family:Anton;font-size:40px;letter-spacing:1px;line-height:1">TOP UP DIAMOND <span class="red">· INSTANT</span></div>
+  <div class="abs z" style="left:132px;top:1244px;color:#f3f2ef;font-family:Oswald;font-size:17px;letter-spacing:1px">ORDER ON WHATSAPP · ${b.site.toUpperCase()}</div>
+  <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">${b.name}<br><span style="font-family:Anton;font-size:24px">${b.wa}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qr}"></div></div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">MOBILE LEGENDS ‹ ${n.kicker} › ${b.site} › WA ${b.wa}</div>
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
+},
+after(kind){
+  if(kind!=='news')return;
+  const t=document.getElementById('ntitle'), maxW=document.querySelector('.ntab')?620:t.textContent.length>6?680:640;
+  let fs=230;while(t.scrollWidth*.53>maxW&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
+  t.style.top=(96+(230-fs)*.8)+'px';
+  const s=document.getElementById('nsub');let ss=30;while(s.scrollWidth>660&&ss>18){ss--;s.style.fontSize=ss+'px'}
 },
 packages(g,b){
   const n=g.packages.length, dense=n>8, full=n>40;
