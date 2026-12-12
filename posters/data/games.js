@@ -3,7 +3,7 @@
 window.BRAND = {
   name: "HOKAISTORE",
   site: "hokaistore.com",
-  wa: "+60 11-1786 6914",
+  wa: "+60 11-3534 7249",
   mark: "../assets/hokai-mark.png",
   qr: "../assets/qr-wa.png",
 };
