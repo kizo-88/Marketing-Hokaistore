@@ -1,0 +1,38 @@
+// Render posters to PNG.
+//   node posters/render.js            -> every style, every game
+//   node posters/render.js 3 mlbb     -> style 3, mlbb only
+//   node posters/render.js 2,5 all
+const { chromium } = require("playwright");
+const path = require("path");
+const fs = require("fs");
+
+const root = __dirname;
+const allStyles = fs.readdirSync(path.join(root, "styles")).map((f) => (f.match(/^style-(\d+)\.html$/) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
+const gamesSrc = fs.readFileSync(path.join(root, "data/games.js"), "utf8");
+const allGames = [...gamesSrc.matchAll(/^  (\w+): \{\n    id:/gm)].map((m) => m[1]);
+
+const [sArg = "all", gArg = "all"] = process.argv.slice(2);
+const styles = sArg === "all" ? allStyles : sArg.split(",").map(Number);
+const games = gArg === "all" ? allGames : gArg.split(",");
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  page.on("pageerror", (e) => console.error("  page error:", e.message));
+  for (const s of styles) {
+    const outDir = path.join(root, "out", `style-${s}`);
+    fs.mkdirSync(outDir, { recursive: true });
+    for (const g of games) {
+      for (const kind of ["front", "packages"]) {
+        const url = "file://" + path.join(root, "styles", `style-${s}.html`) + `?game=${g}&kind=${kind}`;
+        await page.goto(url);
+        await page.waitForSelector("body[data-ready='1']", { timeout: 60000 });
+        await page.waitForTimeout(300);
+        const file = path.join(outDir, `${g}-${kind}.png`);
+        await page.locator("#poster").screenshot({ path: file });
+        console.log("wrote", path.relative(root, file));
+      }
+    }
+  }
+  await browser.close();
+})();

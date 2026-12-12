@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 3 · Fire Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@700;800;900&family=Libre+Caslon+Text:wght@400;700&family=Chakra+Petch:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--o:#f28a1e;--o2:#ffb43c;--bg:#1a1a1c;--ln:#5a5a5e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:radial-gradient(ellipse at 30% 40%,#2a2a2d,#141416 70%);overflow:hidden;color:#ddd;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.12;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.opanel{background:var(--o);color:#141414}
+.ser{font-family:'Playfair Display';font-weight:900;line-height:.95;text-transform:uppercase}
+.ghost{font-family:'Playfair Display';font-weight:900;color:transparent;-webkit-text-stroke:1.5px currentColor;text-transform:uppercase;line-height:.9}
+.tiny{font-size:10.5px;line-height:1.45;text-align:justify}
+.lab{font:600 11px 'Chakra Petch';letter-spacing:2px;text-transform:uppercase}
+.boxlab{border:2px solid #141414;padding:6px 10px;font:700 15px 'Libre Caslon Text';letter-spacing:1px;text-transform:uppercase;display:inline-block}
+.dpill{display:inline-block;width:30px;height:30px;border-radius:50%;background:#b9b9bd;margin-right:8px}
+.checker{background:repeating-conic-gradient(var(--o) 0 25%,#141414 0 50%) 0 0/18px 18px}
+.dark{background:#232326;border:1.5px solid var(--ln)}
+.track{font:400 19px 'Libre Caslon Text';text-transform:uppercase;letter-spacing:3px;text-align:justify;text-align-last:justify;line-height:1.5;color:#e6e6e6}
+.name{font-family:Anton;font-style:italic;transform:skewX(-10deg);padding:0 50px 0 10px;white-space:nowrap;line-height:.86;text-transform:uppercase;background:linear-gradient(180deg,#ffd166 0%,#ff9a1f 45%,#ff5a12 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.6))}
+.name2{font-family:Anton;font-style:italic;transform:skewX(-10deg);white-space:nowrap;line-height:.86;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.frame{border:1.5px solid var(--ln)}
+.dots i{display:block;width:12px;height:12px;background:var(--o);margin-bottom:10px;box-shadow:0 0 10px var(--o)}
+.glowpill{border-radius:40px;background:linear-gradient(90deg,rgba(242,138,30,.2),rgba(255,180,60,.95),rgba(242,138,30,.2));box-shadow:0 0 30px var(--o);border:2px solid rgba(255,220,160,.6)}
+.dpad{border-radius:50%;border:2px solid var(--ln);background:#1c1c1e;display:flex;align-items:center;justify-content:center}
+.dpad span{width:90px;height:90px;background:#e5e5e5;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.qr{background:#fff;padding:5px}.qr img{display:block;width:100%}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px 'Chakra Petch';letter-spacing:3px}
+.brand .mk{width:26px;height:26px;background:currentColor;-webkit-mask:var(--mark) center/contain no-repeat}
+.prow{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #141414;padding:12px 0 8px}
+.prow .n{font:800 27px 'Playfair Display';text-transform:uppercase;line-height:1}
+.prow .d{font:600 12px 'Chakra Petch';letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+.prow .p{font-family:Anton;font-size:48px;line-height:.9}
+.prow .p small{font-size:18px;margin-left:3px}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script>
+const chamfer=(c)=>`clip-path:polygon(${c}px 0,calc(100% - ${c*2}px) 0,calc(100% - ${c*2}px) ${c}px,100% ${c}px,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c*2}px,${c}px ${c}px)`;
+function artCol(g,b,title1,title2,footText){
+  return `<div class="abs frame" style="left:500px;top:56px;width:540px;height:1240px;background:#121214;${chamfer(22)}">
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,120,20,.55),rgba(80,20,0,.4) 50%,#0e0e10 85%)"></div>
+    <img class="abs" src="${g.art.gold}" style="left:-150px;top:160px;width:860px;filter:saturate(1.2) contrast(1.08)">
+    <div class="abs" style="inset:0;background:linear-gradient(to bottom,transparent 60%,#121214 88%)"></div>
+    <div class="abs" style="left:24px;top:24px;color:#ddd">${H.barcode(150,34,'#ddd')}</div>
+    <div class="abs lab" style="left:190px;top:34px;color:#bbb">${b.name} · ${g.short}</div>
+    <div class="abs name" style="left:34px;top:120px;font-size:150px">${title1}</div>
+    <div class="abs name2" style="left:44px;top:250px;font-size:150px">${title2}</div>
+    <div class="abs lab" style="left:24px;top:420px;writing-mode:vertical-rl;transform:rotate(180deg);border:1.5px solid #888;padding:8px 4px;color:#ccc">READY TO ORDER</div>
+    <div class="abs" style="left:150px;top:880px;display:flex;gap:8px">${H.rep(7,()=>`<i style="width:12px;height:12px;border-radius:50%;background:var(--o);display:block"></i>`)}</div>
+    <div class="abs track" style="left:30px;top:930px;width:480px;font-size:17px">${footText}</div>
+    <div class="abs tiny" style="left:30px;top:1060px;width:290px;color:#bbb">${g.blurb2}</div>
+    <div class="abs dpad" style="right:24px;bottom:30px;width:170px;height:170px"><span></span></div>
+    <div class="abs" style="left:30px;bottom:30px;font:600 34px 'Chakra Petch';color:#ddd">${H.pad(1)} <span style="font-size:20px;letter-spacing:4px">● ●</span></div>
+  </div>
+  <div class="abs dots" style="left:1050px;top:300px">${H.rep(3,()=>'<i></i>')}</div>
+  <div class="abs dots" style="left:1050px;top:1180px">${H.rep(3,()=>'<i></i>')}</div>
+  <div class="abs" style="left:1043px;top:80px;width:26px;height:200px;border:1.5px solid var(--ln);border-radius:4px"></div>`;
+}
+window.STYLE={
+front(g,b){
+  return `${artCol(g,b,g.short,g.short,`${g.tagline} · ${g.offer} · ${g.offer2} ·`)}
+  <div class="abs opanel" style="left:30px;top:56px;width:450px;height:620px;${chamfer(30)}">
+    <div class="abs lab" style="left:120px;top:26px">${b.name} · TOP UP CENTER</div>
+    <div class="abs" style="left:110px;top:44px;width:240px;height:1.5px;background:#141414"></div>
+    <div class="abs" style="left:110px;top:66px"><span class="boxlab">THE LAND OF DAWN</span></div>
+    <div class="abs" style="left:110px;top:112px;width:240px;height:40px;border:2px solid #141414;background:linear-gradient(to top right,transparent 49%,#141414 50%,transparent 51%)"></div>
+    <div class="abs" style="right:30px;top:40px;width:100px;height:100px;border-radius:50%;background:#55555a"></div>
+    <div class="abs tiny" style="left:30px;top:180px;width:390px">${g.blurb}</div>
+    <div class="abs ghost" style="left:30px;top:318px;font-size:56px;color:#141414;opacity:.45">${g.offer.split(' ').slice(0,2).join(' ')}</div>
+    <div class="abs ser" style="left:30px;top:372px;font-size:64px">${g.offer.split(' ').slice(0,2).join(' ')}<br>${g.offer.split(' ').slice(2).join(' ')||'&nbsp;'}</div>
+    <div class="abs ser" style="left:30px;top:500px;font-size:30px">& ${g.offer2}</div>
+    <div class="abs" style="left:30px;bottom:34px"><span class="dpill"></span><span class="dpill"></span></div>
+    <div class="abs" style="left:150px;bottom:44px;display:flex;gap:6px">${H.rep(5,()=>`<i style="width:10px;height:10px;border-radius:50%;background:#141414;display:block"></i>`)}</div>
+    <div class="abs" style="right:30px;bottom:30px;width:42px;height:42px;border-radius:50%;background:#141414"></div>
+  </div>
+  <div class="abs checker" style="left:30px;top:690px;width:450px;height:36px"></div>
+  <div class="abs ghost" style="left:30px;top:740px;font-size:150px;color:#77777c;letter-spacing:4px">${g.short}</div>
+  <div class="abs glowpill" style="left:260px;top:790px;width:200px;height:56px"></div>
+  <div class="abs" style="left:300px;top:880px;display:flex;gap:6px">${H.rep(5,()=>`<i style="width:9px;height:9px;border-radius:50%;background:#aaa;display:block"></i>`)}</div>
+  <div class="abs dark" style="left:30px;top:910px;width:450px;height:386px">
+    <div class="abs track" style="left:24px;top:22px;width:402px">${g.steps.join(' · ')} ·</div>
+    <div class="abs" style="left:24px;top:140px;width:250px;height:200px;border:1.5px solid #777;overflow:hidden;background:#111">
+      <img src="${g.art.crimson}" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) contrast(1.3)"></div>
+    <div class="abs" style="left:296px;top:150px;width:130px">
+      <div class="qr"><img src="${b.qr}"></div>
+      <div class="lab" style="margin-top:10px;color:#ccc;line-height:1.6;white-space:nowrap">SCAN · WHATSAPP<br><span style="color:var(--o);font-size:12px;letter-spacing:1px">${b.wa}</span></div></div>
+    <div class="abs brand" style="left:24px;top:358px;color:var(--o)"><span class="mk"></span>${b.name} · ${b.site}</div>
+  </div>`;
+},
+packages(g,b){
+  const rows=g.packages.map(p=>`<div class="prow"><div><div class="n">${p.name}</div><div class="d">${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`).join('');
+  const t=g.packTitle.split(' ');
+  return `${artCol(g,b,t[0],t.slice(1).join(' ')||t[0],`${g.packSub} · ${b.site} · ${b.wa} ·`)}
+  <div class="abs opanel" style="left:30px;top:56px;width:450px;height:900px;${chamfer(30)}">
+    <div class="abs lab" style="left:120px;top:26px">${b.name} · PRICE LIST</div>
+    <div class="abs" style="left:110px;top:44px;width:240px;height:1.5px;background:#141414"></div>
+    <div class="abs" style="right:30px;top:40px;width:80px;height:80px;border-radius:50%;background:#55555a"></div>
+    <div class="abs ghost" style="left:30px;top:70px;font-size:66px;color:#141414;opacity:.45">${g.packTitle}</div>
+    <div class="abs ser" style="left:30px;top:120px;font-size:66px">${g.packTitle}</div>
+    <div class="abs" style="left:30px;top:200px;width:390px">${rows}</div>
+    <div class="abs" style="left:30px;bottom:34px"><span class="dpill"></span><span class="dpill"></span></div>
+    <div class="abs" style="right:30px;bottom:30px;width:42px;height:42px;border-radius:50%;background:#141414"></div>
+  </div>
+  <div class="abs checker" style="left:30px;top:970px;width:450px;height:36px"></div>
+  <div class="abs dark" style="left:30px;top:1020px;width:450px;height:276px">
+    <div class="abs track" style="left:24px;top:20px;width:402px;font-size:16px">${g.steps.join(' · ')} ·</div>
+    <div class="abs tiny" style="left:24px;top:120px;width:250px;color:#bbb">Price is per rank tier unless marked per star. Message your current rank and target for a quote.</div>
+    <div class="abs brand" style="left:24px;top:210px;color:var(--o)"><span class="mk"></span>${b.name}</div>
+    <div class="abs" style="left:296px;top:100px;width:130px"><div class="qr"><img src="${b.qr}"></div></div>
+  </div>`;
+}};
+</script></body></html>

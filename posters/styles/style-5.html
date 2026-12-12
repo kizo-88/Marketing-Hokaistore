@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 5 · Living Shadow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--ice:#a6d8ea;--ln:#8a8f96}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:#050506;overflow:hidden;color:#eef1f4;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.1;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.pan{border:1.5px solid var(--ln);overflow:hidden;background:#0b0c0e}
+.mono{filter:grayscale(1) contrast(1.35) brightness(.8)}
+.cool{background:linear-gradient(180deg,rgba(120,170,200,.18),rgba(0,0,0,.4));mix-blend-mode:screen}
+.ser{font-family:'Playfair Display';font-weight:800;text-transform:uppercase;line-height:.9}
+.chrome{font-family:'Playfair Display';font-weight:800;text-transform:uppercase;line-height:.86;background:linear-gradient(180deg,#ffffff 0%,#dfe6ec 38%,#7d8790 52%,#f4f7f9 64%,#aab4bc 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))}
+.tiny{font-size:10.5px;line-height:1.45;text-align:justify;color:#d5dade}
+.lab{font:600 11px 'Chakra Petch';letter-spacing:2px;text-transform:uppercase}
+.checker{background:repeating-conic-gradient(#f2f4f6 0 25%,#0b0c0e 0 50%) 0 0/20px 20px}
+.outl{font-family:'Playfair Display';font-weight:900;text-transform:uppercase;line-height:.9;color:transparent;-webkit-text-stroke:1.2px #eef1f4}
+.pill{border:1.5px solid #eef1f4;border-radius:20px;padding:5px 16px;font:600 12px 'Chakra Petch';letter-spacing:2px;display:inline-flex;gap:8px;align-items:center}
+.mk{background:#eef1f4;-webkit-mask:var(--mark) center/contain no-repeat;display:inline-block}
+.qr{background:#fff;padding:5px}.qr img{display:block;width:100%}
+.conn{display:grid;grid-template-columns:repeat(4,5px);gap:2px}
+.conn i{width:5px;height:5px;border:1px solid #aaa;display:block}
+.prow{display:grid;grid-template-columns:1fr auto;align-items:end;padding:16px 4px 10px;border-bottom:1px solid rgba(238,241,244,.35)}
+.prow .n{font:800 28px 'Playfair Display';text-transform:uppercase;line-height:1}
+.prow .d{font:italic 13px 'Libre Caslon Text';color:var(--ice);margin-top:4px}
+.prow .p{font:800 52px 'Playfair Display';line-height:.9}
+.prow .p small{font-size:18px;color:var(--ice);margin-left:4px}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script>
+const conn=(x,y)=>`<div class="abs conn" style="left:${x}px;top:${y}px">${H.rep(8,()=>'<i></i>')}</div>`;
+const rings=(w,h)=>`<svg class="abs" style="left:0;top:0" width="${w}" height="${h}">${H.rep(14,i=>`<circle cx="${w/2}" cy="${h*0.45}" r="${40+i*28}" fill="none" stroke="rgba(200,215,225,${0.22-i*0.012})" stroke-width="1"/>`)}${H.rep(18,i=>`<line x1="${i*w/17}" y1="${h*0.2}" x2="${w/2}" y2="${h*0.45}" stroke="rgba(200,215,225,.06)"/>`)}</svg>`;
+function side(x,img,pos,top,bottom,isLeft){
+  return `<div class="abs pan" style="left:${x}px;top:40px;width:200px;height:700px">
+    <img class="abs mono" src="${img}" style="${pos}"><div class="abs cool" style="inset:0"></div>
+    <div class="abs" style="inset:0;background:linear-gradient(to bottom,rgba(5,5,6,.75),transparent 25%,transparent 70%,rgba(5,5,6,.9))"></div>
+    <div class="abs ser" style="left:14px;top:16px;font-size:${top.length>5?Math.min(40,235/top.length):40}px">${top}</div>
+    <div class="abs" style="left:14px;bottom:18px;width:172px;font:400 13px 'Libre Caslon Text'">${bottom}</div>
+    <div class="abs" style="left:-20px;top:300px;width:40px;height:40px;border-radius:50%;border:1.5px solid #ccc;background:radial-gradient(circle at 35% 35%,#555,#111)"></div>
+  </div>`;
+}
+function smallPanel(x,word,img){
+  return `<div class="abs pan" style="left:${x}px;top:760px;width:200px;height:220px">
+    <img class="abs mono" src="${img}" style="left:-60px;top:-30px;width:320px;opacity:.55">
+    <div class="abs" style="left:12px;top:12px">${[1,0.6,0.3].map((o,i)=>`<div class="${i?'outl':'ser'}" style="font-size:32px;opacity:${i?1:1};${i?`-webkit-text-stroke-color:rgba(238,241,244,${o})`:''}">${word}</div>`).join('')}</div>
+  </div>`;
+}
+function banner(big1,big2,g,b){
+  return `<div class="abs pan" style="left:30px;top:1010px;width:1020px;height:300px;background:#08090a">
+    <div class="abs" style="left:0;top:0;width:70px;height:300px;border-right:1.5px solid var(--ln)">
+      <div class="abs lab" style="left:18px;top:20px;writing-mode:vertical-rl;transform:rotate(180deg);height:120px">${g.short} · ${g.sub}</div>
+      <div class="abs" style="left:10px;top:160px;transform:rotate(90deg) translate(-10px,-40px);transform-origin:left top">${H.barcode(120,50,'#eee')}</div></div>
+    <div class="abs" style="left:82px;top:16px;width:150px;height:268px;border:1.5px solid var(--ln);overflow:hidden">
+      <img class="abs mono" src="${g.art.void}" style="left:-80px;top:0;width:330px">
+      <div class="abs lab" style="left:8px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg)">${b.name}</div></div>
+    <div class="abs" style="left:244px;top:30px;display:flex;flex-direction:column;gap:6px">${H.rep(8,i=>`<span style="display:block;width:${20+((i*37)%40)}px;height:${i%3?6:12}px;background:#eee"></span>`)}</div>
+    <div class="abs chrome" style="left:310px;top:22px;width:560px;text-align:center;font-size:98px">${big1}<br>${big2}</div>
+    <div class="abs tiny" style="left:330px;top:206px;width:520px;text-align:center">${g.blurb2}</div>
+    <div class="abs" style="left:520px;top:258px"><span class="pill"><span class="mk" style="width:16px;height:16px"></span>${b.name} · ${b.site}</span></div>
+    <div class="abs" style="left:886px;top:16px;width:120px;height:268px;border-left:1.5px solid var(--ln);padding-left:14px">
+      <div class="qr" style="width:104px"><img src="${b.qr}"></div>
+      <div class="lab" style="margin-top:10px;font-size:10px;line-height:1.6">WHATSAPP<br>${b.wa}</div>
+      <div style="margin-top:12px">${H.barcode(104,40,'#eee')}</div>
+      <span class="mk" style="width:44px;height:44px;margin-top:10px"></span></div>
+  </div>`;
+}
+function center(g,inner,img,pos,dim){
+  return `<div class="abs pan" style="left:250px;top:40px;width:580px;height:940px;background:#0a0b0d">
+    ${rings(580,940)}
+    <img class="abs mono" src="${img}" style="${pos}">
+    <div class="abs cool" style="inset:0"></div>
+    <div class="abs" style="inset:0;background:linear-gradient(to bottom,rgba(5,5,6,.7),transparent 22%,transparent 60%,rgba(5,5,6,${dim}))"></div>
+    ${inner}
+  </div>`;
+}
+window.STYLE={
+front(g,b){
+  return `${side(30,g.art.crimson,'left:-150px;top:120px;width:520px','RANK','Your next star is <i>one order</i> away.<br><span class="ser" style="font-size:30px">TOP UP NOW!</span>')}
+  ${side(850,g.art.gold,'left:-170px;top:110px;width:520px','DIAMOND','This rank... it feels good.<br><span class="ser" style="font-size:24px">STRONGER. FASTER.</span>')}
+  ${conn(232,500)}${conn(832,500)}${conn(232,960)}${conn(832,960)}${conn(480,990)}${conn(570,990)}
+  ${center(g,`
+    <div class="abs ser" style="left:22px;top:22px;font-size:40px">${g.offer2}</div>
+    <div class="abs tiny" style="left:22px;top:70px;width:220px">${g.blurb}</div>
+    <div class="abs tiny" style="left:330px;top:24px;width:200px;text-align:right">${g.steps.map((s,i)=>`${H.pad(i+1)} · ${s}`).join('<br>')}</div>
+    <div class="abs" style="right:22px;top:100px;display:flex;flex-direction:column;gap:5px">${H.rep(4,()=>'<i style="display:block;width:30px;height:4px;background:#eee"></i>')}</div>
+    <div class="abs" style="left:22px;top:200px;display:flex;gap:5px">${H.rep(4,()=>'<i style="display:block;width:5px;height:30px;background:#eee"></i>')}</div>
+    <div class="abs chrome" style="left:0;width:580px;text-align:center;top:230px;font-size:178px;letter-spacing:-4px">${g.short}</div>
+    <div class="abs" style="left:22px;top:820px;width:250px">
+      <div class="checker" style="height:44px;width:210px"></div>
+      <div style="background:var(--ice);color:#0a0b0d;font:800 22px 'Playfair Display';padding:6px 12px;text-transform:uppercase">${g.offer}</div></div>
+    <div class="abs" style="right:26px;bottom:24px;width:80px;height:80px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center"><span class="mk" style="width:46px;height:46px"></span></div>
+  `,g.art.void,'left:-120px;top:150px;width:820px',.85)}
+  ${smallPanel(30,'LEGEND',g.art.noir)}${smallPanel(850,'MYTHIC',g.art.wind)}
+  ${banner('TOP UP','DIAMONDS',g,b)}`;
+},
+packages(g,b){
+  const rows=g.packages.map(p=>`<div class="prow"><div><div class="n">${p.name}</div><div class="d">${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`).join('');
+  const t=g.packTitle.split(' ');
+  return `${side(30,g.art.crimson,'left:-150px;top:120px;width:520px',t[0],'Tell us your rank and target.<br><span class="ser" style="font-size:30px">WE PUSH.</span>')}
+  ${side(850,g.art.gold,'left:-170px;top:110px;width:520px',t.slice(1).join(' '),'Star by star, all the way up.<br><span class="ser" style="font-size:24px">MYTHIC AWAITS.</span>')}
+  ${conn(232,500)}${conn(832,500)}${conn(232,960)}${conn(832,960)}${conn(480,990)}${conn(570,990)}
+  ${center(g,`
+    <div class="abs" style="inset:0;background:rgba(5,5,6,.55)"></div>
+    <div class="abs chrome" style="left:0;width:580px;text-align:center;top:26px;font-size:96px">${g.packTitle}</div>
+    <div class="abs lab" style="left:0;width:580px;text-align:center;top:126px;color:var(--ice)">${g.packSub}</div>
+    <div class="abs" style="left:30px;top:160px;width:520px">${rows}</div>
+    <div class="abs" style="left:30px;bottom:30px;width:300px">
+      <div class="checker" style="height:30px;width:210px"></div>
+      <div style="background:var(--ice);color:#0a0b0d;font:800 18px 'Playfair Display';padding:6px 12px;text-transform:uppercase">PRICE PER TIER</div></div>
+  `,g.art.void,'left:-60px;top:200px;width:760px',.9)}
+  ${smallPanel(30,'LEGEND',g.art.noir)}${smallPanel(850,'MYTHIC',g.art.wind)}
+  ${banner(g.packBig.split(' ')[0],g.packBig.split(' ').slice(1).join(' '),g,b)}`;
+}};
+</script></body></html>

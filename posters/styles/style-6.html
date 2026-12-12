@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 6 · Grunge Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:#e9e7e3;overflow:hidden;color:#111;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.22;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.wash{background:url(../assets/purple-wash.png) center/contain no-repeat;mix-blend-mode:multiply}
+.splat{background:url(../assets/splatter.png) center/contain no-repeat}
+.log{font:400 11px/1.5 'IBM Plex Mono';color:#1a1a1a;white-space:pre}
+.log b{font-weight:600}
+.big{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.82;color:#d6d6d6;-webkit-text-stroke:1.5px #f6f6f6;text-shadow:0 0 1px #999}
+.num{font-family:Oswald;font-weight:300;line-height:.8;color:#cfcfcf;-webkit-text-stroke:2px #f7f7f7}
+.blk{border-radius:50%;background:#0d0d0f}
+.idx{font:400 11px 'Libre Caslon Text';color:#111}
+.ser{font-family:'Libre Caslon Text';font-weight:700;text-transform:uppercase}
+.card{background:#3a2a4a;color:#f2eef6;overflow:hidden}
+.card .t{font:400 15px/1.35 'Libre Caslon Text';text-align:center}
+.qr{background:#fff;padding:5px;border:1.5px solid #111}.qr img{display:block;width:100%}
+.mk{display:inline-block;background:#111;-webkit-mask:var(--mark) center/contain no-repeat}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:end;padding:10px 0;border-bottom:1.5px dashed #333}
+.prow .c{font:600 12px 'IBM Plex Mono';color:#6b3fa0;padding-bottom:6px}
+.prow .n{font:700 34px 'Oswald';text-transform:uppercase;line-height:1}
+.prow .d{font:400 12px 'IBM Plex Mono';color:#444}
+.prow .p{font:700 58px 'Oswald';line-height:.85}
+.prow .p small{font:600 16px 'IBM Plex Mono';color:#6b3fa0;margin-left:4px}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script>
+function logs(g,b,n){
+  const L=[`[0x0001] INFO: Initializing ${b.name} top-up service ... OK`,`[0x0002] INFO: Game detected → ${g.title} (${g.short})`,
+  `[0x0003] REQ  : POST /topup  user_id=*********  zone_id=****`,`[0x0004] WARN : Rank stuck at Epic V for 14 days`,
+  `[0x0005] FIX  : ${g.offer2} dispatched · star += 1`,`[0x0006] OK   : Diamonds delivered · status=200`,
+  `[0x0007] INFO: Contact → WA ${b.wa}`,`[0x0008] INFO: Order online → https://${b.site}`,`[0x0009] DONE : Never give up. See you in the Land of Dawn.`];
+  return L.slice(0,n).join('\n');
+}
+const tex=(s1=[-200,180,760],s2=[560,560,640])=>`
+  <div class="abs wash" style="left:420px;top:-120px;width:760px;height:760px;transform:rotate(30deg)"></div>
+  <div class="abs wash" style="left:-260px;top:700px;width:700px;height:700px;opacity:.85"></div>
+  <div class="abs wash" style="left:560px;top:900px;width:520px;height:520px;transform:rotate(-40deg);opacity:.7"></div>
+  <div class="abs splat" style="left:${s1[0]}px;top:${s1[1]}px;width:${s1[2]}px;height:${s1[2]}px;opacity:.9"></div>
+  <div class="abs splat" style="left:${s2[0]}px;top:${s2[1]}px;width:${s2[2]}px;height:${s2[2]}px;transform:rotate(140deg);opacity:.85"></div>`;
+const idx=(arr)=>arr.map(([x,y,t])=>`<div class="abs idx" style="left:${x}px;top:${y}px">${t}</div>`).join('');
+window.STYLE={
+front(g,b){
+  return `${tex([-520,380,900],[600,640,640])}
+  <div class="abs blk" style="left:620px;top:120px;width:300px;height:300px"></div>
+  <div class="abs blk" style="left:820px;top:330px;width:200px;height:200px"></div>
+  <img class="abs" src="${g.art.wind.replace('.png','-sketch.png')}" style="left:-90px;top:290px;width:900px;mix-blend-mode:multiply;filter:contrast(1.2)">
+  <div class="abs ser" style="left:40px;top:34px;font-size:60px;letter-spacing:-1px">STACK TRACE:</div>
+  <div class="abs log" style="left:40px;top:110px">${logs(g,b,6)}</div>
+  <div class="abs big" style="left:300px;top:250px;font-size:250px">${g.short}</div>
+  <div class="abs card" style="left:340px;top:520px;width:260px;height:150px">
+    <img src="${g.art.void}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.45;filter:saturate(.6)">
+    <div class="t" style="position:relative;padding:22px 18px">${g.tagline.charAt(0)+g.tagline.slice(1).toLowerCase()}. Your rank is a product of every match you refuse to lose.</div></div>
+  <div class="abs num" style="left:600px;top:700px;font-size:520px">01</div>
+  ${idx([[360,700,'05'],[600,690,'02'],[220,980,'03'],[690,1020,'07']])}
+  <div class="abs" style="left:430px;top:1110px;font:italic 400 16px 'Libre Caslon Text'">Never Give Up.</div>
+  <div class="abs log" style="left:40px;top:1150px;font-size:11px">${logs(g,b,9).split('\n').slice(4).join('\n')}</div>
+  <div class="abs" style="left:640px;top:40px;text-align:right;width:400px">
+    <div class="ser" style="font-size:13px;letter-spacing:2px">... NEXT ATTEMPT</div>
+    <div class="log" style="font-size:10px;text-align:right">&gt; Host: ${b.site}\n&gt; Content-Type: application/diamond\n&gt; X-Store: ${b.name}</div></div>
+  <div class="abs" style="left:700px;top:560px;width:330px;text-align:right">
+    <div class="ser" style="font-size:44px;line-height:.95">${g.offer}</div>
+    <div class="ser" style="font-size:26px;color:#6b3fa0">& ${g.offer2}</div></div>
+  <div class="abs" style="right:40px;top:1150px;display:flex;gap:14px;align-items:center;background:#e9e7e3;padding:10px">
+    <div style="text-align:right"><div class="ser" style="font-size:14px;letter-spacing:2px">${b.name}</div><div class="log" style="font-size:12px">WA ${b.wa}\n${b.site}</div></div>
+    <div class="qr" style="width:110px"><img src="${b.qr}"></div></div>
+  <div class="abs" style="left:40px;top:1290px;display:flex;align-items:center;gap:10px"><span class="mk" style="width:28px;height:28px"></span><span class="ser" style="font-size:16px;letter-spacing:3px">${b.name}</span></div>`;
+},
+packages(g,b){
+  const rows=g.packages.map((p,i)=>`<div class="prow"><div class="c">[${H.pad(i+1)}]</div><div><div class="n">${p.name}</div><div class="d">// ${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`).join('');
+  return `${tex()}
+  <div class="abs blk" style="left:700px;top:80px;width:280px;height:280px"></div>
+  <img class="abs" src="${g.art.void.replace('.png','-sketch.png')}" style="left:520px;top:520px;width:720px;mix-blend-mode:multiply;opacity:.9">
+  <div class="abs ser" style="left:40px;top:34px;font-size:56px;letter-spacing:-1px">PRICE TRACE:</div>
+  <div class="abs log" style="left:40px;top:104px">${logs(g,b,3)}</div>
+  <div class="abs big" style="left:30px;top:170px;font-size:200px;white-space:nowrap">${g.packTitle}</div>
+  <div class="abs" style="left:40px;top:360px;width:640px;background:rgba(233,231,227,.86);padding:8px 18px">${rows}</div>
+  <div class="abs num" style="left:690px;top:330px;font-size:300px">${H.pad(g.packages.length)}</div>
+  ${idx([[700,300,'02'],[60,1090,'05'],[640,1060,'07']])}
+  <div class="abs" style="left:60px;top:${380+g.packages.length*92}px;font:italic 400 16px 'Libre Caslon Text'">Price is per tier unless marked per star. Never Give Up.</div>
+  <div class="abs log" style="left:40px;top:1150px">${logs(g,b,9).split('\n').slice(5).join('\n')}</div>
+  <div class="abs" style="right:40px;top:1150px;display:flex;gap:14px;align-items:center;background:#e9e7e3;padding:10px">
+    <div style="text-align:right"><div class="ser" style="font-size:14px;letter-spacing:2px">${b.name}</div><div class="log" style="font-size:12px">WA ${b.wa}\n${b.site}</div></div>
+    <div class="qr" style="width:110px"><img src="${b.qr}"></div></div>
+  <div class="abs" style="left:40px;top:1290px;display:flex;align-items:center;gap:10px"><span class="mk" style="width:28px;height:28px"></span><span class="ser" style="font-size:16px;letter-spacing:3px">${b.name}</span></div>`;
+}};
+</script></body></html>
