@@ -112,6 +112,28 @@
       ${plate(790, 520, T.split(g.title)[0], T.split(g.title)[1], `${g.offer} · ${g.offer2}`, g, b,
         `<span class="chev">&lt;&lt;&lt;&lt;&lt;&lt;</span> ${b.site.toUpperCase()}`, `WA ${b.wa}<div class="qr"><img src="${b.qr}"></div>`)}`;
     },
+    news(g, b) {
+      const n = H.news();
+      const fake = { title: "MOBILE LEGENDS", sub: n.kicker, blurb: n.caption,
+        blurb2: "Top up before it drops. Send your User ID + Zone ID on WhatsApp and the diamonds land in minutes.", art: { [T.thumbArt]: n.src } };
+      const W = 920, Hh = 690;
+      return `<div class="abs bgblur" style="background-image:url(${n.src})"></div>
+      ${rails()}
+      <div class="abs" style="left:80px;top:40px;width:${W}px;height:${Hh}px">
+        <div class="abs" style="inset:0;clip-path:path('${cut(0, 0, W, Hh, 26)}');background:${T.panelBg};overflow:hidden">${H.nimg(n)}</div>
+        <svg class="abs" style="left:0;top:0" width="${W}" height="${Hh}">
+          <path d="${cut(0, 0, W, Hh, 26)}" fill="none" stroke="${line}" stroke-width="2"/>
+          <path d="${cut(14, 14, W - 28, Hh - 28, 18)}" fill="none" stroke="${line}" stroke-width="1"/>
+          <g fill="${line}">${H.rep(9, (i) => `<rect x="${W - 60 + (i % 3) * 9}" y="${34 + Math.floor(i / 3) * 9}" width="6" height="6"/>`)}</g>
+          <g fill="${A}">${H.rep(5, (i) => `<circle cx="${40 + i * 18}" cy="${Hh - 34}" r="5"/>`)}</g>
+        </svg>
+        <div class="abs vbox" style="left:-6px;top:${Hh / 2 - 90}px;background:rgba(0,0,0,.6)">${n.kicker}</div>
+      </div>
+      ${pillBar(752)}
+      ${plate(790, 520, `<span style="font-size:${H.fit(n.title, 132, 500, 0.72)}px">${n.title}</span>`, `<span style="font-size:${H.fit(n.tag, 84, 500, 0.62)}px">${n.tag}</span>`,
+        `<span style="font-size:${H.fit(n.sub, 30, 560, 0.62)}px">${n.sub}</span>`, fake, b,
+        `<span class="chev">&lt;&lt;&lt;&lt;&lt;&lt;</span> ${b.site.toUpperCase()}`, `WA ${b.wa}<div class="qr"><img src="${b.qr}"></div>`)}`;
+    },
     packages(g, b) {
       const art = g.art[T.art];
       const n = g.packages.length;

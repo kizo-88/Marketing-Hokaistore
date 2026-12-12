@@ -2,7 +2,7 @@
 //   node posters/render.js            -> every style, every game
 //   node posters/render.js 3 mlbb     -> style 3, mlbb only
 //   node posters/render.js 2,5 all
-//   node posters/render.js news [ids]  -> style 1 news posters into final/news/
+//   node posters/render.js news [ids]  -> news posters (style per item) into final/news/
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("fs");
@@ -51,7 +51,7 @@ async function renderNews(arg) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   page.on("pageerror", (e) => console.error("  page error:", e.message));
   for (const id of ids) {
-    await page.goto("file://" + path.join(root, "styles", "style-1.html") + `?kind=news&id=${id}`);
+    await page.goto("file://" + path.join(root, "styles", `style-${sb.window.NEWS.find((n) => n.id === id).style || 1}.html`) + `?kind=news&id=${id}`);
     await page.waitForSelector("body[data-ready='1']", { timeout: 60000 });
     await page.waitForTimeout(300);
     const file = path.join(outDir, `${String(all.indexOf(id) + 1).padStart(2, "0")}-${id}.png`);

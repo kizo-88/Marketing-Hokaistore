@@ -31,6 +31,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -98,6 +99,27 @@ front(g,b){
   `,g.art.void,'left:-120px;top:150px;width:820px',.85)}
   ${smallPanel(30,'LEGEND',g.art.noir)}${smallPanel(850,'MYTHIC',g.art.wind)}
   ${banner('TOP UP','DIAMONDS',g,b)}`;
+},
+news(g,b){
+  const n=H.news();
+  const fake={short:'MLBB',sub:n.kicker,blurb2:n.caption,art:{void:n.src}};
+  const sideImg=(x,pos,top,bottom)=>`<div class="abs pan" style="left:${x}px;top:40px;width:200px;height:700px">
+    <img class="abs mono" src="${n.src}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${pos}"><div class="abs cool" style="inset:0"></div>
+    <div class="abs" style="inset:0;background:linear-gradient(to bottom,rgba(5,5,6,.8),transparent 25%,transparent 65%,rgba(5,5,6,.92))"></div>
+    <div class="abs ser" style="left:14px;top:16px;font-size:${H.fit(top,40,172,.62)}px">${top}</div>
+    <div class="abs" style="left:14px;bottom:18px;width:172px;font:400 13px 'Libre Caslon Text'">${bottom}</div>
+    <div class="abs" style="left:-20px;top:300px;width:40px;height:40px;border-radius:50%;border:1.5px solid #ccc;background:radial-gradient(circle at 35% 35%,#555,#111)"></div></div>`;
+  return `${sideImg(30,'15% 30%',n.tag,`${n.sub}<br><span class="ser" style="font-size:26px">VOTE NOW!</span>`)}
+  ${sideImg(850,'85% 70%','LEAK',`Subject to change before release.<br><span class="ser" style="font-size:24px">${H.pad(n.idx)} · MLBB</span>`)}
+  ${conn(232,500)}${conn(832,500)}${conn(232,960)}${conn(832,960)}${conn(480,990)}${conn(570,990)}
+  <div class="abs pan" style="left:250px;top:40px;width:580px;height:940px;background:#0a0b0d">
+    ${rings(580,940)}
+    <div class="abs chrome" style="left:0;width:580px;text-align:center;top:18px;font-size:${H.fit(n.title,120,540,.68)}px;letter-spacing:-2px">${n.title}</div>
+    <div class="abs lab" style="left:0;width:580px;text-align:center;top:142px;color:var(--ice)">${n.kicker}</div>
+    <div class="abs" style="left:14px;top:172px;width:552px;height:750px;overflow:hidden;border:1px solid rgba(238,241,244,.3)">${H.nimg(n,'blur(24px) brightness(.4) grayscale(.6)')}</div>
+  </div>
+  ${smallPanel(30,n.tag.split(' ')[0],n.src)}${smallPanel(850,'MLBB',n.src)}
+  ${banner('TOP UP','DIAMONDS',fake,b)}`;
 },
 packages(g,b){
   const rows=g.packages.map(p=>`<div class="prow"><div><div class="n">${p.name}</div><div class="d">${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`).join('');

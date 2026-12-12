@@ -36,8 +36,8 @@ node posters/render.js 3 all      # style 3, every game
 
 Needs Node and Playwright with Chromium.
 
-## News / leak posters (style 1)
+## News / leak posters (all styles)
 
-`data/news.js` holds one entry per post (title, red subtitle, tag, caption, image in `assets/news/`).
+`data/news.js` holds one entry per post (title, subtitle, tag, caption, image in `assets/news/`); `style: N` picks which of the 8 templates renders it.
 `node posters/render.js news` renders all of them to `final/news/NN-id.png`; pass ids to render some (`news zetian,kof`).
 An entry with `table` instead of `img` renders a price/plan table (see `drawplan`).

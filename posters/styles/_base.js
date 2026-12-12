@@ -16,6 +16,12 @@
       while (x < w) { const bw = 1 + Math.floor(H.rnd() * 4); if (H.rnd() > 0.35) r += `<rect x="${x}" y="0" width="${bw}" height="${h}" fill="${color}"/>`; x += bw + 1; }
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
     },
+    // news posters: current item from ?id=, and a framed image (blurred fill + contained picture)
+    news: () => { const q = new URLSearchParams(location.search); const n = window.NEWS.find((x) => x.id === q.get("id")) || window.NEWS[0];
+      n.idx = window.NEWS.indexOf(n) + 1; n.src = "../assets/news/" + (n.img || n.art); return n; },
+    nimg: (n, bg = "blur(26px) brightness(.5) saturate(1.2)", fg = "") => `<img src="${n.src}" style="position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:${bg}"><img src="${n.src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:${n.cover ? "cover" : "contain"};object-position:${n.fit || "50% 50%"};${fg}">`,
+    // font size so text of this length fits a width (k = average glyph width / font size)
+    fit: (t, max, w, k = 0.55) => Math.min(max, w / (String(t).length * k)),
     // split a price list into n columns
     cols: (arr, n) => { const per = Math.ceil(arr.length / n); return Array.from({ length: n }, (_, i) => arr.slice(i * per, (i + 1) * per)); },
   };

@@ -30,6 +30,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -73,6 +74,33 @@ front(g,b){
     <div style="text-align:right"><div class="ser" style="font-size:14px;letter-spacing:2px">${b.name}</div><div class="log" style="font-size:12px">WA ${b.wa}\n${b.site}</div></div>
     <div class="qr" style="width:110px"><img src="${b.qr}"></div></div>
   <div class="abs" style="left:40px;top:1290px;display:flex;align-items:center;gap:10px"><span class="mk" style="width:28px;height:28px"></span><span class="ser" style="font-size:16px;letter-spacing:3px">${b.name}</span></div>`;
+},
+news(g,b){
+  const n=H.news();
+  const L=[`[0x0001] INFO: Scanning advance server ... ${n.kicker}`,`[0x0002] FOUND: ${n.title} → ${n.sub}`,
+    `[0x0003] TYPE : ${n.tag} · status=unconfirmed`,`[0x0004] WARN : Details may change before release`];
+  const C=[`[0x0005] TIP  : Stock up diamonds before it drops`,`[0x0006] INFO: Contact → WA ${b.wa}`,`[0x0007] INFO: Order online → https://${b.site}`,`[0x0008] DONE : See you in the Land of Dawn.`];
+  return `${tex([-520,520,900],[640,980,560])}
+  <div class="abs blk" style="left:700px;top:120px;width:260px;height:260px"></div>
+  <div class="abs blk" style="left:880px;top:300px;width:170px;height:170px"></div>
+  <div class="abs ser" style="left:40px;top:34px;font-size:60px;letter-spacing:-1px">LEAK REPORT:</div>
+  <div class="abs log" style="left:40px;top:110px">${L.join('\n')}</div>
+  <div class="abs big" style="left:34px;top:190px;font-size:${H.fit(n.title,200,900,.5)}px;white-space:nowrap;color:#b9b9bd;-webkit-text-stroke:2px #fafafa;text-shadow:3px 3px 0 rgba(0,0,0,.18)">${n.title}</div>
+  <div class="abs" style="left:40px;top:370px;width:1000px;height:640px;border:1.5px solid #111;background:#111;overflow:hidden;box-shadow:10px 12px 0 rgba(107,63,160,.55)">${H.nimg(n,'blur(26px) brightness(.55) saturate(1.1)')}</div>
+  <div class="abs ser" style="left:44px;top:336px;font-size:${H.fit(n.sub,22,640,.62)}px;color:#6b3fa0">${n.sub}</div>
+  <div class="abs" style="left:640px;top:40px;text-align:right;width:400px">
+    <div class="ser" style="font-size:13px;letter-spacing:2px">... ${n.tag}</div>
+    <div class="log" style="font-size:10px;text-align:right">&gt; Host: ${b.site}\n&gt; Content-Type: application/diamond\n&gt; X-Store: ${b.name}</div></div>
+  <div class="abs num" style="left:780px;top:1010px;font-size:280px">${H.pad(n.idx)}</div>
+  <div class="abs card" style="left:70px;top:960px;width:440px;height:130px;box-shadow:6px 8px 0 rgba(0,0,0,.25);display:flex;align-items:center">
+    <img src="${n.src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15;filter:saturate(.6)">
+    <div class="t" style="position:relative;padding:18px 20px;font-size:14px">${n.caption}</div></div>
+  <div class="abs" style="left:40px;top:1112px;font-family:Oswald;font-weight:700;font-size:54px;line-height:1">TOP UP DIAMOND <span style="color:#6b3fa0">& JOKI RANK</span></div>
+  <div class="abs log" style="left:40px;top:1180px">${C.join('\n')}</div>
+  <div class="abs" style="right:40px;top:1150px;display:flex;gap:14px;align-items:center;background:#e9e7e3;padding:10px">
+    <div style="text-align:right"><div class="ser" style="font-size:14px;letter-spacing:2px">${b.name}</div><div class="log" style="font-size:12px">WA ${b.wa}\n${b.site}</div></div>
+    <div class="qr" style="width:110px"><img src="${b.qr}"></div></div>
+  <div class="abs" style="left:40px;top:1296px;display:flex;align-items:center;gap:10px"><span class="mk" style="width:24px;height:24px"></span><span class="ser" style="font-size:15px;letter-spacing:3px">${b.name}</span></div>`;
 },
 packages(g,b){
   const rows=g.packages.map((p,i)=>`<div class="prow"><div class="c">[${H.pad(i+1)}]</div><div><div class="n">${p.name}</div><div class="d">// ${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`).join('');

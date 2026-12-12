@@ -32,6 +32,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -81,6 +82,41 @@ front(g,b){
     <div class="abs qr" style="left:14px;top:120px;width:120px"><img src="${b.qr}"></div>
     <div class="abs box" style="left:150px;top:120px;width:148px;height:124px;overflow:hidden">${scene(g.art.gold,'left:-20px;top:-20px',200)}</div>
     <div class="abs" style="left:14px;top:262px;color:#e9dcd8">${H.barcode(284,46,'#e9dcd8')}</div>
+  </div>`;
+},
+news(g,b){
+  const n=H.news();
+  return `<div class="abs box" style="left:34px;top:34px;width:1012px;height:1282px"></div>
+  <div class="abs lab" style="left:58px;top:60px;color:var(--r2)">${n.kicker}</div>
+  <div class="abs title" style="left:54px;top:84px;font-size:${H.fit(n.title,150,530,.8)}px;white-space:nowrap">${n.title}</div>
+  <div class="abs h" style="left:58px;top:${84+H.fit(n.title,150,530,.8)*.84+16}px;font-size:${H.fit(n.sub,24,540,.62)}px;white-space:nowrap">${n.sub}</div>
+  <div class="abs" style="left:620px;top:58px;width:400px">
+    <div class="h" style="border-bottom:1.5px solid var(--ln);padding-bottom:8px">${n.tag}</div>
+    <div class="abs tiny" style="left:0;top:44px;width:282px;font-size:12px">${n.caption}</div>
+    <div class="abs numbox" style="left:300px;top:44px;width:100px;height:118px">${n.idx}</div>
+    <div class="abs" style="left:0;top:176px;display:flex;justify-content:space-between;width:400px;align-items:center">
+      <span class="pill"><span class="mk"></span>${b.name}</span><span class="h" style="font-size:20px">TOP UP</span></div>
+  </div>
+  ${dotsRow(56,270,6)}${dotsRow(560,270,6)}
+  <div class="abs box" style="left:56px;top:286px;width:968px;height:780px;overflow:hidden">
+    ${H.nimg(n,'blur(22px) brightness(.5) sepia(.8) saturate(.6) hue-rotate(-18deg)')}
+    <div class="abs" style="left:14px;top:60px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px 'Chakra Petch';letter-spacing:2px;color:#e9dcd8;text-shadow:0 0 6px #000">MOBILE LEGENDS · ${n.kicker} · ${b.site}</div>
+    ${pixSteps(16,700,8)}
+    <div class="abs orb" style="right:30px;top:30px;width:60px;height:60px"></div>
+  </div>
+  ${dotsRow(56,1081,6)}${dotsRow(760,1081,6)}
+  <div class="abs box" style="left:56px;top:1096px;width:640px;height:198px">
+    ${pixSteps(14,14,10)}
+    <div class="abs h" style="left:90px;top:18px;font-size:19px">HOW TO ORDER</div>
+    <div class="abs tiny" style="left:90px;top:46px;width:520px;font-size:11.5px">${g.steps.map((s,i)=>`<b>${H.pad(i+1)}</b> ${s}`).join(' &nbsp;·&nbsp; ')}. Diamonds are sent to your account in minutes.</div>
+    <div class="abs title" style="left:14px;top:100px;font-size:78px;white-space:nowrap">TOP UP NOW</div>
+    ${sacred(546,104,76)}
+  </div>
+  <div class="abs box" style="left:712px;top:1096px;width:312px;height:198px">
+    <div class="h" style="margin:14px 14px 6px;font-size:20px">ORDER ON<br>WHATSAPP</div>
+    <div class="tiny" style="margin:0 14px;font-size:12px">${b.wa}<br>${b.site}</div>
+    <div class="abs qr" style="right:14px;top:14px;width:120px"><img src="${b.qr}"></div>
+    <div class="abs" style="left:14px;top:150px;color:#e9dcd8">${H.barcode(150,34,'#e9dcd8')}</div>
   </div>`;
 },
 packages(g,b){
