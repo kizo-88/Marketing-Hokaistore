@@ -8,8 +8,9 @@ const fs = require("fs");
 
 const root = __dirname;
 const allStyles = fs.readdirSync(path.join(root, "styles")).map((f) => (f.match(/^style-(\d+)\.html$/) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
-const gamesSrc = fs.readFileSync(path.join(root, "data/games.js"), "utf8");
-const allGames = [...gamesSrc.matchAll(/^  (\w+): \{\n    id:/gm)].map((m) => m[1]);
+const sandbox = { window: {} };
+require("vm").runInNewContext(fs.readFileSync(path.join(root, "data/games.js"), "utf8"), sandbox);
+const allGames = Object.keys(sandbox.window.GAMES);
 
 const [sArg = "all", gArg = "all"] = process.argv.slice(2);
 const styles = sArg === "all" ? allStyles : sArg.split(",").map(Number);
