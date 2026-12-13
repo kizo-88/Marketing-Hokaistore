@@ -32,16 +32,16 @@ window.GAMES = {
     tagline: "RANK UP WITHOUT THE GRIND",
     taglineJP: "伝説を掴め",
     blurb:
-      "Diamonds land in your account within minutes. Send your User ID and Zone ID, pick a package, pay, and get back to the Land of Dawn. Joki Rank pushes you up star by star: tell us your current rank and your target on WhatsApp.",
+      "Diamonds land in your account within minutes. Send your User ID and Zone ID, pick a package, pay, and get back to the Land of Dawn. Joki Rank pushes you up star by star: order it on hokaistore.com.",
     blurb2:
-      "Top up only needs your User ID and Zone ID, never your password. Order on hokaistore.com or message us on WhatsApp and we will guide you through it.",
+      "Top up only needs your User ID and Zone ID, never your password. Order on hokaistore.com: pick your package, enter your IDs and pay online.",
     steps: ["Pick your package", "Send User ID + Zone ID", "Pay and receive"],
     perks: ["FAST", "SAFE", "TRUSTED"],
     packTitle: "JOKI RANK",
     packBig: "PUSH RANK",
     packSub: "PRICE PER RANK · MLBB",
-    packCap: "STAR BY STAR · ORDER ON WHATSAPP",
-    packNote: "Price is per rank tier unless marked per star. Send your current rank and target on WhatsApp for a quote.",
+    packCap: "STAR BY STAR · BUY ON HOKAISTORE.COM",
+    packNote: "Price is per rank tier unless marked per star. Order on hokaistore.com.",
     // name / detail / price / unit
     packages: [
       { name: "Grandmaster → Epic", detail: "RM0.20 / star", price: "RM5" },

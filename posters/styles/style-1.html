@@ -139,12 +139,12 @@ front(g,b){
   <div class="abs z" style="left:132px;top:1052px;font-size:19px;letter-spacing:1px">${g.offerSmall}</div>
   <div class="abs giant z" style="left:120px;top:1088px;font-size:185px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">${g.offerBig}</div>
   <div class="abs rubble"></div>
-  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ INSTANT DELIVERY › ${g.offer2} ‹ ${b.site} › WA ${b.wa}</div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ INSTANT DELIVERY › ${g.offer2} ‹ BUY ON ${b.site}</div>
 
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>
   <div class="abs z" style="right:40px;top:1180px;display:flex;gap:14px;align-items:center;z-index:5">
-    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO ORDER<br><span style="font-family:Anton;font-size:24px">${b.wa}</span></div>
-    <div class="qr" style="width:96px"><img src="${b.qr}"></div></div>
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
   <div class="abs z" style="right:40px;top:1120px">${brand(b)}</div>
   <div class="abs formula" style="left:700px;top:1010px">ñ_FD = 1/(e^(β(ε−μ))+1)</div>`;
 },
@@ -185,8 +185,8 @@ news(g,b){
   <div class="abs z" style="left:130px;top:1196px;color:#f3f2ef;font-family:Anton;font-size:40px;letter-spacing:1px;line-height:1">TOP UP DIAMOND <span class="red">· INSTANT</span></div>
   <div class="abs z" style="left:132px;top:1244px;color:#f3f2ef;font-family:Oswald;font-size:17px;letter-spacing:1px">ORDER ON WHATSAPP · ${b.site.toUpperCase()}</div>
   <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
-    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">${b.name}<br><span style="font-family:Anton;font-size:24px">${b.wa}</span></div>
-    <div class="qr" style="width:96px"><img src="${b.qr}"></div></div>
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
   <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">MOBILE LEGENDS ‹ ${n.kicker} › ${b.site} › WA ${b.wa}</div>
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
 },
@@ -235,10 +235,10 @@ packages(g,b){
   <div class="abs formula" style="left:140px;top:${full?236:360}px">${g.formula||'◆ × n = total  ·  ΔMMR = K(S − E)'}</div>
   <div class="abs rubble"></div>
   <div class="abs giant z" style="left:120px;top:${full?1140:1098}px;font-size:${full?140:175}px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">${g.packBig}</div>
-  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ ${g.packUrl||(g.packTitle+' › '+b.site)} › WA ${b.wa}</div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ BUY ON ${g.packUrl||b.site}</div>
   <div class="abs z" style="right:40px;top:1180px;display:flex;gap:14px;align-items:center;z-index:5">
-    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">${b.name}<br><span style="font-family:Anton;font-size:24px">${b.wa}</span></div>
-    <div class="qr" style="width:96px"><img src="${b.qr}"></div></div>
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>
   ${dense?'':`<div class="abs" style="left:800px;top:400px">${brand(b)}</div>`}`;
 }};
