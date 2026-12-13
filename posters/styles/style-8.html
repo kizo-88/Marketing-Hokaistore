@@ -96,7 +96,7 @@ news(g,b){
   <div class="abs para" style="left:90px;top:946px;width:900px;text-align:center">${n.caption}${n.credit?` <i style="color:#a9b0b5">${n.credit}.</i>`:''}</div>
   ${strip}
   <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>
-  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">top up . diamond · instant . delivery<br>pick . pay . play · ${b.site}</div>
+  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">top up . ${(n.unit||"diamond").toLowerCase()} · instant . delivery<br>pick . pay . play · ${b.site}</div>
   <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
     <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
     <div class="coord" style="line-height:1.6">scan . buy<br>${b.site}</div></div>`;
