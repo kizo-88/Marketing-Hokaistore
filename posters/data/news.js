@@ -54,4 +54,6 @@ window.NEWS = [
     caption: "Zilong becomes Aang in the free Avatar: The Last Airbender collab skin. Display model shown.", img: "aang.jpg", jp: "アバター" },
   { id: "skin-art", style: 3, title: "NEW SKINS", sub: "Upcoming Skin Artwork", tag: "LEAK", kicker: "LEAK · SKIN ART",
     caption: "Fresh skin artwork from the latest leaks. Names and release dates still to be confirmed.", img: "skin-art.jpg", jp: "新スキン" },
+  { id: "nexus-sea", style: 8, title: "NEXUS SEA II", sub: "Melissa & Floryn · Xavier Legend Skin", tag: "ROADMAP", kicker: "LEAK · FEB – MAR 2027",
+    caption: "Nexus Sea II kicks off in February 2027 with Melissa and Floryn, followed by the Xavier Legend Skin Solo Event in March 2027.", img: "nexus-sea.jpg", cover: true, fit: "50% 40%", jp: "ネクサス" },
 ];
