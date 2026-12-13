@@ -17,8 +17,9 @@
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
     },
     // news posters: current item from ?id=, and a framed image (blurred fill + contained picture)
-    news: () => { const q = new URLSearchParams(location.search); const n = window.NEWS.find((x) => x.id === q.get("id")) || window.NEWS[0];
-      n.idx = window.NEWS.indexOf(n) + 1; n.src = "../assets/news/" + (n.img || n.art); return n; },
+    news: () => { const q = new URLSearchParams(location.search); const L = q.get("set") === "promo" ? window.PROMOS : window.NEWS;
+      const n = L.find((x) => x.id === q.get("id")) || L[0];
+      n.idx = L.indexOf(n) + 1; n.src = "../assets/" + (n.dir || "news") + "/" + (n.img || n.art); return n; },
     nimg: (n, bg = "blur(26px) brightness(.5) saturate(1.2)", fg = "") => `<img src="${n.src}" style="position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:${bg}"><img src="${n.src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:${n.cover ? "cover" : "contain"};object-position:${n.fit || "50% 50%"};${fg}">`,
     // font size so text of this length fits a width (k = average glyph width / font size)
     fit: (t, max, w, k = 0.55) => Math.min(max, w / (String(t).length * k)),

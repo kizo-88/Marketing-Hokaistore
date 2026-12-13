@@ -30,6 +30,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
+<script src="../data/promos.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -73,7 +74,7 @@ front(g,b){
   <div class="abs" style="left:40px;top:1230px;display:flex;gap:10px;align-items:center"><span class="mk" style="width:26px;height:26px"></span><span class="coord" style="letter-spacing:3px">${b.name}</span></div>`;
 },
 news(g,b){
-  const n=H.news(), S=n.src, t=n.table;
+  const n=H.news(), S=n.src, t=n.table, promo=n.dir==='games';
   const main=t?`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;background:rgba(24,25,27,.8);padding:18px 22px">
       <table style="width:100%;border-collapse:collapse">
         <tr>${t.head.map(h=>`<th style="font:500 13px 'IBM Plex Mono';color:#a9b0b5;text-align:left;text-transform:lowercase;border-bottom:1.5px solid #dfe3e6;padding:6px 6px 10px">${h}</th>`).join('')}</tr>
@@ -81,17 +82,13 @@ news(g,b){
       </table></div>`
     :`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;overflow:hidden;background:#111">${H.nimg(n,'blur(26px) brightness(.4) grayscale(.7)')}</div>`;
   const strip=t?`<div class="abs" style="left:60px;top:990px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${t.after.map(x=>`<div class="pbox" style="padding:8px 14px;justify-content:flex-start;align-items:center;height:84px"><div class="p" style="font-size:48px">${x[2]}</div><div><div class="n">${x[0].toLowerCase()}</div><div class="d">${x[1]} · ${x[3]}<br>= ${x[4]} ◆/coa</div></div></div>`).join('')}</div>`
-    :`<div class="abs strip" style="left:60px;top:1000px;width:960px;height:76px">
-    <div style="background-image:url(${S});background-position:-60px -120px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-240px -260px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-420px -380px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-120px -460px;background-size:720px auto"></div></div>`;
-  return `${arcs()}${corners(['LEAK',n.tag,'MLBB',b.name])}
+    :`<div class="abs strip" style="left:60px;top:1000px;width:960px;height:76px">${[0,1,2,3].map(i=>`<div style="background-image:url(${S});background-position:${-i*240}px 42%;background-size:960px auto"></div>`).join('')}</div>`;
+  return `${arcs()}${corners(promo?['TOP UP',n.tag,'ONLINE',b.name]:['LEAK',n.tag,'MLBB',b.name])}
   ${main}
   ${tag(150,76,t?'draw . plan':`${n.title.toLowerCase()} . image`)}
   ${t?'':`${crop(30,260,140,120,S,-160,-160,620)}${lead([[170,320],[240,320]])}${coord(30,388,H.num(1000,9999,3))}`}
   ${t?'':`${crop(910,470,140,140,S,-330,-280,700)}${lead([[910,540],[840,540]])}${coord(930,618,'-'+H.num(10,99,3))}`}
-  ${tag(800,720,t?'cost . scan':'skin . scan')}${lead([[880,720],[880,700]])}
+  ${tag(800,720,t?'cost . scan':promo?'top up . scan':'skin . scan')}${lead([[880,720],[880,700]])}
   ${coord(60,720,H.num(100,999,3))}
   <div class="abs title" style="left:0;width:1080px;text-align:center;top:752px;font-size:${H.fit(n.title,150,960,.46)}px">${n.title}</div>
   <div class="abs sig" style="left:780px;top:870px;transform:rotate(-8deg)">by hokaistore</div>
