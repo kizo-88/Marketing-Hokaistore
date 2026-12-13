@@ -56,4 +56,6 @@ window.NEWS = [
     caption: "Fresh skin artwork from the latest leaks. Names and release dates still to be confirmed.", img: "skin-art.jpg", jp: "新スキン" },
   { id: "nexus-sea", style: 8, title: "NEXUS SEA II", sub: "Melissa & Floryn · Xavier Legend Skin", tag: "ROADMAP", kicker: "LEAK · FEB – MAR 2027",
     caption: "Nexus Sea II kicks off in February 2027 with Melissa and Floryn, followed by the Xavier Legend Skin Solo Event in March 2027.", img: "nexus-sea.jpg", cover: true, fit: "50% 40%", jp: "ネクサス" },
+  { id: "ramadan", style: 5, title: "RAMADAN", sub: "2027 Ramadan Events Sneak Peek", tag: "EVENT", kicker: "LEAK · FEB 2027",
+    caption: "Ramadan Skin Draw, Limited Skin Shop and Skin Pass, plus a bundle with 805 diamonds and 16 draw tickets. Opens February 2027.", img: "ramadan.jpg", jp: "ラマダン" },
 ];

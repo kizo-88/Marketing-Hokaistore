@@ -111,7 +111,7 @@ news(g,b){
     <div class="abs" style="left:14px;bottom:18px;width:172px;font:400 13px 'Libre Caslon Text'">${bottom}</div>
     <div class="abs" style="left:-20px;top:300px;width:40px;height:40px;border-radius:50%;border:1.5px solid #ccc;background:radial-gradient(circle at 35% 35%,#555,#111)"></div></div>`;
   const promo=n.dir==='games';
-  return `${sideImg(30,'15% 30%',n.tag,`${n.sub}<br><span class="ser" style="font-size:26px">${promo?'BUY NOW!':'VOTE NOW!'}</span>`)}
+  return `${sideImg(30,'15% 30%',n.tag,`${n.sub}<br><span class="ser" style="font-size:26px">${n.cta||(promo?'BUY NOW!':/SURVEY|VOTE/.test(n.tag)?'VOTE NOW!':'OUT SOON!')}</span>`)}
   ${sideImg(850,'85% 70%',promo?'TOP UP':'LEAK',promo?`Instant delivery. Pay online.<br><span class="ser" style="font-size:18px">${b.site.toUpperCase()}</span>`:`Subject to change before release.<br><span class="ser" style="font-size:24px">${H.pad(n.idx)} · MLBB</span>`)}
   ${conn(232,500)}${conn(832,500)}${conn(232,960)}${conn(832,960)}${conn(480,990)}${conn(570,990)}
   <div class="abs pan" style="left:250px;top:40px;width:580px;height:940px;background:#0a0b0d">
