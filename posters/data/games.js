@@ -6,6 +6,7 @@ window.BRAND = {
   wa: "+60 11-3534 7249",
   mark: "../assets/hokai-mark.png",
   qr: "../assets/qr-wa.png",
+  qrSite: "../assets/qr-site.png", // news posters send buyers to the website
 };
 
 window.GAMES = {

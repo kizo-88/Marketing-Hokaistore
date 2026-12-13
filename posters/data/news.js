@@ -1,20 +1,20 @@
-// MLBB news / leak posters ("news" kind). `style` picks the template (1-8).
+// MLBB news / leak posters ("news" kind). `style` picks the template; matched to the picture colours, using styles 3, 4, 5 and 8 only. Call to action: buy on hokaistore.com.
 // Render: node posters/render.js news            (all)
 //         node posters/render.js news zetian,kof (some)
 // Fields: title (giant word), sub (red line), kicker, tag, caption, img, jp,
 //         optional fit (object-position) and table (instead of an image).
 window.NEWS = [
-  { id: "zetian", style: 7, title: "ZETIAN", sub: "“Empress of the Sands” Skin", tag: "SKILL FX", kicker: "LEAK · SKILL EFFECTS",
+  { id: "zetian", style: 3, title: "ZETIAN", sub: "“Empress of the Sands” Skin", tag: "SKILL FX", kicker: "LEAK · SKILL EFFECTS",
     caption: "First look at the skill effects of Zetian’s new skin. Effects may change before release.", img: "zetian.jpg", jp: "砂の女帝" },
-  { id: "vexana", style: 2, title: "VEXANA", sub: "New Epic Skin Survey", tag: "SURVEY", kicker: "LEAK · SKIN SURVEY",
+  { id: "vexana", style: 4, title: "VEXANA", sub: "New Epic Skin Survey", tag: "SURVEY", kicker: "LEAK · SKIN SURVEY",
     caption: "Three designs are in the running for Vexana’s new Epic skin. Which one gets your vote?", img: "vexana.jpg", jp: "投票" },
   { id: "badang", style: 3, title: "BADANG", sub: "New Starlight Skin Survey", tag: "SURVEY", kicker: "LEAK · SKIN SURVEY",
     caption: "Three Starlight looks for Badang. React on our post with the one you want to see in game.", img: "badang.jpg", jp: "投票" },
   { id: "floryn", style: 5, title: "FLORYN", sub: "New Starlight Skin Survey", tag: "SURVEY", kicker: "LEAK · SKIN SURVEY",
     caption: "Floryn’s next Starlight skin is up for a vote. Pick your favourite of the three.", img: "floryn.jpg", jp: "投票" },
-  { id: "effects", style: 1, title: "EFFECTS", sub: "Interactive Effects · Chat Bubble · Collection Sign", tag: "NEW", kicker: "LEAK · NEW ITEMS",
+  { id: "effects", style: 4, title: "EFFECTS", sub: "Interactive Effects · Chat Bubble · Collection Sign", tag: "NEW", kicker: "LEAK · NEW ITEMS",
     caption: "New interactive effects, chat bubbles and an Avatar: The Last Airbender collection sign are on the way.", img: "effects.jpg", jp: "新着" },
-  { id: "cici", style: 6, title: "CICI", sub: "Battle Pass Event Assets", tag: "EVENT", kicker: "LEAK · BATTLE PASS",
+  { id: "cici", style: 4, title: "CICI", sub: "Battle Pass Event Assets", tag: "EVENT", kicker: "LEAK · BATTLE PASS",
     caption: "Event artwork for the upcoming Cici Battle Pass.", img: "cici.jpg", fit: "60% 40%", jp: "バトルパス" },
   { id: "kof", style: 3, title: "KOF", sub: "Bingo Draw Event Returns", tag: "EVENT", kicker: "LEAK · EVENT RETURN",
     caption: "The KOF Bingo Draw event is set to return early next year. Start saving your diamonds now.", img: "kof.jpg", jp: "拳皇" },
@@ -22,7 +22,7 @@ window.NEWS = [
     caption: "Default skin, painted skin, the 100-diamond painted skin, sacred statue and trail effect. Top up before the pass drops.", img: "suyou.jpg", jp: "星光" },
   { id: "lylia", style: 4, title: "LYLIA", sub: "“Dragon Charmer” · Exquisite Collection", tag: "COLLECTOR", kicker: "DECEMBER · COLLECTOR SKIN",
     caption: "December’s Collector skin is in the Exquisite Collection. First 10× draw is 30% off.", img: "lylia.jpg", cover: true, fit: "50% 45%", jp: "龍使い" },
-  { id: "drawplan", style: 1, title: "52 DRAWS", sub: "Exquisite Collection · Daily Draw Plan", tag: "GUIDE", kicker: "EVENT · DEC 1 – DEC 31",
+  { id: "drawplan", style: 8, title: "52 DRAWS", sub: "Exquisite Collection · Daily Draw Plan", tag: "GUIDE", kicker: "EVENT · DEC 1 – DEC 31",
     caption: "Draw 1× daily and grab every bonus token: 52 draws for 1,125 diamonds/COA. Assumes 10 crests per draw; luck and duplicates change the cost.",
     credit: "Plan data: Cream Store guide", jp: "毎日ドロー", art: "lylia.jpg",
     table: {
@@ -42,16 +42,16 @@ window.NEWS = [
     } },
   { id: "teaser", style: 4, title: "DECEMBER", sub: "2026 Skin Lineup Teaser", tag: "LINEUP", kicker: "MLBB · SKIN TEASER",
     caption: "Suyou Starlight, Lylia Collector, Zilong × Kadita collab, Dori and more. Subject to actual in-game content.", img: "teaser.jpg", jp: "十二月" },
-  { id: "yve", style: 2, title: "YVE", sub: "Revamp Survey · Part 2", tag: "SURVEY", kicker: "LEAK · REVAMP SURVEY",
+  { id: "yve", style: 8, title: "YVE", sub: "Revamp Survey · Part 2", tag: "SURVEY", kicker: "LEAK · REVAMP SURVEY",
     caption: "Four looks for Yve’s revamp: New A, B, C or D. Which one should Moonton go with?", img: "yve.jpg", jp: "投票" },
   { id: "angela-a", style: 5, title: "ANGELA", sub: "New Legend Skin Survey · Part 3 – A", tag: "SURVEY", kicker: "LEAK · LEGEND SKIN",
     caption: "Option A for Angela’s new Legend skin, shown in both forms.", img: "angela-a.jpg", jp: "伝説" },
   { id: "angela-b", style: 8, title: "ANGELA", sub: "New Legend Skin Survey · Part 3 – B", tag: "SURVEY", kicker: "LEAK · LEGEND SKIN",
     caption: "Option B for Angela’s new Legend skin, shown in both forms.", img: "angela-b.jpg", jp: "伝説" },
-  { id: "angela-c", style: 6, title: "ANGELA", sub: "New Legend Skin Survey · Part 3 – C", tag: "SURVEY", kicker: "LEAK · LEGEND SKIN",
+  { id: "angela-c", style: 5, title: "ANGELA", sub: "New Legend Skin Survey · Part 3 – C", tag: "SURVEY", kicker: "LEAK · LEGEND SKIN",
     caption: "Option C for Angela’s new Legend skin, shown in both forms.", img: "angela-c.jpg", jp: "伝説" },
-  { id: "aang", style: 7, title: "ZILONG", sub: "“Aang” Free Avatar Collab Skin", tag: "FREE SKIN", kicker: "COLLAB · AVATAR",
+  { id: "aang", style: 5, title: "ZILONG", sub: "“Aang” Free Avatar Collab Skin", tag: "FREE SKIN", kicker: "COLLAB · AVATAR",
     caption: "Zilong becomes Aang in the free Avatar: The Last Airbender collab skin. Display model shown.", img: "aang.jpg", jp: "アバター" },
-  { id: "skin-art", style: 6, title: "NEW SKINS", sub: "Upcoming Skin Artwork", tag: "LEAK", kicker: "LEAK · SKIN ART",
+  { id: "skin-art", style: 3, title: "NEW SKINS", sub: "Upcoming Skin Artwork", tag: "LEAK", kicker: "LEAK · SKIN ART",
     caption: "Fresh skin artwork from the latest leaks. Names and release dates still to be confirmed.", img: "skin-art.jpg", jp: "新スキン" },
 ];

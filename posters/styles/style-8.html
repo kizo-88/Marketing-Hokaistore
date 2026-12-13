@@ -73,28 +73,36 @@ front(g,b){
   <div class="abs" style="left:40px;top:1230px;display:flex;gap:10px;align-items:center"><span class="mk" style="width:26px;height:26px"></span><span class="coord" style="letter-spacing:3px">${b.name}</span></div>`;
 },
 news(g,b){
-  const n=H.news(), S=n.src;
+  const n=H.news(), S=n.src, t=n.table;
+  const main=t?`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;background:rgba(24,25,27,.8);padding:18px 22px">
+      <table style="width:100%;border-collapse:collapse">
+        <tr>${t.head.map(h=>`<th style="font:500 13px 'IBM Plex Mono';color:#a9b0b5;text-align:left;text-transform:lowercase;border-bottom:1.5px solid #dfe3e6;padding:6px 6px 10px">${h}</th>`).join('')}</tr>
+        ${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="border-bottom:1px solid rgba(223,227,230,.25);padding:${i===3?'0':'0'} 6px;height:56px;${i===0||i>=4?"font-family:Anton;font-size:26px":i===3?"font:400 13px 'IBM Plex Mono';color:#cfd3d6":"font:400 17px 'IBM Plex Mono'"}">${c}</td>`).join('')}</tr>`).join('')}
+      </table></div>`
+    :`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;overflow:hidden;background:#111">${H.nimg(n,'blur(26px) brightness(.4) grayscale(.7)')}</div>`;
+  const strip=t?`<div class="abs" style="left:60px;top:990px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${t.after.map(x=>`<div class="pbox" style="padding:8px 14px;justify-content:flex-start;align-items:center;height:84px"><div class="p" style="font-size:48px">${x[2]}</div><div><div class="n">${x[0].toLowerCase()}</div><div class="d">${x[1]} · ${x[3]}<br>= ${x[4]} ◆/coa</div></div></div>`).join('')}</div>`
+    :`<div class="abs strip" style="left:60px;top:1000px;width:960px;height:76px">
+    <div style="background-image:url(${S});background-position:-60px -120px;background-size:720px auto"></div>
+    <div style="background-image:url(${S});background-position:-240px -260px;background-size:720px auto"></div>
+    <div style="background-image:url(${S});background-position:-420px -380px;background-size:720px auto"></div>
+    <div style="background-image:url(${S});background-position:-120px -460px;background-size:720px auto"></div></div>`;
   return `${arcs()}${corners(['LEAK',n.tag,'MLBB',b.name])}
-  <div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;overflow:hidden;background:#111">${H.nimg(n,'blur(26px) brightness(.4) grayscale(.7)')}</div>
-  ${tag(150,76,`${n.title.toLowerCase()} . image`)}
-  ${crop(30,260,140,120,S,-160,-160,620)}${lead([[170,320],[240,320]])}${coord(30,388,H.num(1000,9999,3))}
-  ${crop(910,470,140,140,S,-330,-280,700)}${lead([[910,540],[840,540]])}${coord(930,618,'-'+H.num(10,99,3))}
-  ${tag(800,720,'skin . scan')}${lead([[880,720],[880,700]])}
+  ${main}
+  ${tag(150,76,t?'draw . plan':`${n.title.toLowerCase()} . image`)}
+  ${t?'':`${crop(30,260,140,120,S,-160,-160,620)}${lead([[170,320],[240,320]])}${coord(30,388,H.num(1000,9999,3))}`}
+  ${t?'':`${crop(910,470,140,140,S,-330,-280,700)}${lead([[910,540],[840,540]])}${coord(930,618,'-'+H.num(10,99,3))}`}
+  ${tag(800,720,t?'cost . scan':'skin . scan')}${lead([[880,720],[880,700]])}
   ${coord(60,720,H.num(100,999,3))}
   <div class="abs title" style="left:0;width:1080px;text-align:center;top:752px;font-size:${H.fit(n.title,150,960,.46)}px">${n.title}</div>
   <div class="abs sig" style="left:780px;top:870px;transform:rotate(-8deg)">by hokaistore</div>
   <div class="abs" style="left:0;width:1080px;text-align:center;top:900px"><span class="tag" style="font-size:${H.fit(n.sub,18,900,.6)}px">${n.sub}</span></div>
-  <div class="abs para" style="left:90px;top:950px;width:900px;text-align:center">${n.caption}</div>
-  <div class="abs strip" style="left:60px;top:1000px;width:960px;height:76px">
-    <div style="background-image:url(${S});background-position:-60px -120px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-240px -260px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-420px -380px;background-size:720px auto"></div>
-    <div style="background-image:url(${S});background-position:-120px -460px;background-size:720px auto"></div></div>
-  <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:72px;line-height:1;letter-spacing:1px">TOP UP DIAMOND</div>
-  <div class="abs coord" style="left:62px;top:1182px;line-height:1.6">instant . delivery · send user id + zone id<br>order . whatsapp · ${b.site}</div>
-  <div class="abs" style="left:770px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
-    <div class="qr" style="width:100px"><img src="${b.qr}"></div>
-    <div class="coord" style="line-height:1.6">${b.name}<br>${b.wa}<br>${b.site}</div></div>`;
+  <div class="abs para" style="left:90px;top:946px;width:900px;text-align:center">${n.caption}${n.credit?` <i style="color:#a9b0b5">${n.credit}.</i>`:''}</div>
+  ${strip}
+  <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>
+  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">top up . diamond · instant . delivery<br>pick . pay . play · ${b.site}</div>
+  <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
+    <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
+    <div class="coord" style="line-height:1.6">scan . buy<br>${b.site}</div></div>`;
 },
 packages(g,b){
   const A=g.art.wind;
