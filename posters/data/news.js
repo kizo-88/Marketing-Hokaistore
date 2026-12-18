@@ -60,4 +60,6 @@ window.NEWS = [
     caption: "Ramadan Skin Draw, Ramadan Limited Skin Shop and Ramadan Skin Pass all open in February. Exact dates and prices still to be confirmed.", img: "ramadan.jpg", cover: true, fit: "50% 50%", nopill: true, jp: "ラマダン" },
   { id: "miya", style: 8, title: "MIYA", sub: "“Modena Butterfly” · Revamped Legend Skin", tag: "LEGEND", kicker: "LEAK · SKIN REVAMP",
     caption: "Miya “Modena Butterfly” Revamped Legend Skin [Display Model].", img: "miya.jpg", jp: "蝶" },
+  { id: "miya-effects", style: 5, title: "MIYA", sub: "“Modena Butterfly” · 2nd Form Skill Effects", tag: "LEGEND", kicker: "LEAK · SKILL EFFECTS",
+    caption: "Miya “Modena Butterfly” Revamped Legend Skin 2nd Form [Skill Effects].", img: "miya-effects.jpg", jp: "蝶" },
 ];
