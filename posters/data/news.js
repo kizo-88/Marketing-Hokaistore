@@ -58,8 +58,8 @@ window.NEWS = [
     caption: "Nexus Sea II kicks off in February 2027 with Melissa and Floryn, followed by the Xavier Legend Skin Solo Event in March 2027.", img: "nexus-sea.jpg", cover: true, fit: "50% 40%", jp: "ネクサス" },
   { id: "ramadan", style: 3, title: "RAMADAN 2027", sub: "Skin Draw · Skin Shop · Skin Pass", tag: "SNEAK PEEK", kicker: "LEAK · FEBRUARY 2027",
     caption: "Ramadan Skin Draw, Ramadan Limited Skin Shop and Ramadan Skin Pass all open in February. Exact dates and prices still to be confirmed.", img: "ramadan.jpg", cover: true, fit: "50% 50%", nopill: true, jp: "ラマダン" },
-  { id: "miya", style: 8, title: "MIYA", sub: "“Modena Butterfly” · Revamped Legend Skin", tag: "LEGEND", kicker: "LEAK · SKIN REVAMP",
-    caption: "Miya “Modena Butterfly” Revamped Legend Skin [Display Model].", img: "miya.jpg", jp: "蝶" },
+  { id: "miya", style: 5, title: "MIYA", sub: "“Modena Butterfly” · Revamped Legend Skin", tag: "LEGEND", kicker: "LEAK · SKIN REVAMP",
+    caption: "Miya “Modena Butterfly” Revamped Legend Skin [Display Model].", img: "miya.jpg", cover: true, jp: "蝶" },
   { id: "miya-effects", style: 5, title: "MIYA", sub: "“Modena Butterfly” · 2nd Form Skill Effects", tag: "LEGEND", kicker: "LEAK · SKILL EFFECTS",
     caption: "Miya “Modena Butterfly” Revamped Legend Skin 2nd Form [Skill Effects].", img: "miya-effects.jpg", jp: "蝶" },
 ];
