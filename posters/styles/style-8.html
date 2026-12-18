@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 8 · X-Ray Infographic</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@500;600&family=Libre+Caslon+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:radial-gradient(ellipse at 50% 50%,#2b2c30,#18191b 75%);overflow:hidden;color:#eceff2;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.08;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.corner{font:500 34px 'Playfair Display';letter-spacing:1px;text-transform:uppercase}
+.xray{filter:grayscale(1) invert(1) contrast(1.35) brightness(1.05);mix-blend-mode:screen;opacity:.9}
+.tag{border:1.5px solid #dfe3e6;padding:5px 12px;font:400 17px 'IBM Plex Mono';background:rgba(24,25,27,.6);white-space:nowrap}
+.coord{font:400 14px 'IBM Plex Mono';color:#dfe3e6;white-space:nowrap}
+.crop{border:1.5px solid #dfe3e6;background-repeat:no-repeat;overflow:hidden}
+.title{font-family:Anton;font-size:150px;line-height:.9;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.sig{font-family:'Mrs Saint Delafield';font-size:40px;color:#cfd3d6}
+.para{font-size:12.5px;line-height:1.5;text-align:justify;color:#d9dde0}
+.strip{border-top:1.5px solid #dfe3e6;border-bottom:1.5px solid #dfe3e6;overflow:hidden;display:flex}
+.strip div{flex:1;background-color:#222;background-repeat:no-repeat;border-right:1.5px solid #dfe3e6}
+.lattice{font:600 22px 'Playfair Display';letter-spacing:-3px;color:#cfd3d6}
+.qr{background:#fff;padding:5px}.qr img{display:block;width:100%}
+.mk{display:inline-block;background:#eceff2;-webkit-mask:var(--mark) center/contain no-repeat}
+.pbox{border:1.5px solid #dfe3e6;background:rgba(24,25,27,.75);padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.pbox .n{font:400 15px 'IBM Plex Mono';text-transform:lowercase}
+.pbox .d{font:400 12px 'IBM Plex Mono';color:#a9b0b5}
+.pbox .p{font-family:Anton;font-size:44px;line-height:1}
+.pbox .p small{font:400 14px 'IBM Plex Mono';color:#a9b0b5;margin-left:3px}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
+<script src="../data/promos.js"></script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script>
+// arcs in corners
+const arcs=()=>`<svg class="abs" style="left:0;top:0" width="1080" height="1350">${[[0,0],[1080,0],[0,1350],[1080,1350]].map(([cx,cy])=>H.rep(9,i=>`<circle cx="${cx}" cy="${cy}" r="${120+i*16}" fill="none" stroke="rgba(220,225,230,.12)" stroke-width="1"/>`)).join('')}</svg>`;
+// leader line with dot at both ends + optional elbow
+const lead=(pts)=>`<svg class="abs" style="left:0;top:0;z-index:4" width="1080" height="1350"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#dfe3e6" stroke-width="1.5"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="5" fill="#dfe3e6"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="5" fill="#dfe3e6"/></svg>`;
+const crop=(x,y,w,h,img,bx,by,bs)=>`<div class="abs crop" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(${img});background-position:${bx}px ${by}px;background-size:${bs}px auto;z-index:5"></div>`;
+const tag=(x,y,t,z=5)=>`<div class="abs tag" style="left:${x}px;top:${y}px;z-index:${z}">${t}</div>`;
+const coord=(x,y,t)=>`<div class="abs coord" style="left:${x}px;top:${y}px;z-index:5">${t}</div>`;
+const corners=(w)=>`<div class="abs corner" style="left:40px;top:28px">${w[0]}</div><div class="abs corner" style="right:40px;top:28px">${w[1]}</div>
+  <div class="abs corner" style="left:40px;bottom:28px">${w[2]}</div><div class="abs corner" style="right:40px;bottom:28px">${w[3]}</div>
+  <div class="abs lattice" style="left:490px;top:30px">XXXXX</div><div class="abs lattice" style="left:490px;bottom:30px">XXXXX</div>`;
+window.STYLE={
+front(g,b){
+  const A=g.art.wind,B=g.art.gold;
+  return `${arcs()}${corners(['DAMAGE','PRECISION','SUSTAIN','CONTROL'])}
+  <img class="abs xray" src="${A}" style="left:180px;top:70px;width:640px;transform:rotate(-8deg)">
+  ${tag(430,80,'fighter . xray')}${lead([[530,118],[530,160]])}
+  ${tag(90,190,'hand . scan')}${lead([[150,226],[150,300],[250,330]])}${coord(100,160,H.num(1000,9999,3))}
+  ${crop(60,330,130,110,A,-40,-330,600)}${coord(60,446,H.num(1000,9999,3))}
+  ${crop(820,150,150,150,A,-450,-40,700)}${tag(840,310,'face . image')}${lead([[700,200],[820,220]])}
+  ${coord(860,120,'-'+H.num(10,99,3))}${coord(720,470,H.num(100,999,3))}
+  ${tag(760,420,'skill . scan')}${lead([[620,360],[760,440]])}
+  <div class="abs title" style="left:0;width:1080px;text-align:center;top:585px">SKILL <span style="font-size:110px">VS.</span> POWER</div>
+  <div class="abs sig" style="left:800px;top:690px;transform:rotate(-8deg)">by hokaistore</div>
+  <div class="abs para" style="left:60px;top:735px;width:960px;text-align:center">Skill carries you to Epic. ${g.offer} and ${g.offer2} carry you the rest of the way. ${g.steps.map((s,i)=>`${H.pad(i+1)} ${s}`).join(' · ')}.</div>
+  <div class="abs strip" style="left:60px;top:780px;width:960px;height:70px">
+    <div style="background-image:url(${A});background-position:-420px -75px;background-size:720px auto"></div>
+    <div style="background-image:url(${B});background-position:-350px -95px;background-size:720px auto"></div>
+    <div style="background-image:url(${A});background-position:-6px -427px;background-size:720px auto"></div>
+    <div style="background-image:url(${B});background-position:-240px -330px;background-size:720px auto"></div></div>
+  <img class="abs xray" src="${B}" style="left:300px;top:860px;width:560px;transform:scaleX(-1)">
+  ${tag(140,900,'face . image')}${crop(140,950,150,150,B,-370,-50,680)}${lead([[290,1020],[480,960]])}
+  ${coord(150,1110,'-'+H.num(10,99,2))}${tag(500,1196,'mage . xray')}${lead([[580,1196],[580,1160]])}
+  ${tag(860,880,'staff . scan')}${lead([[860,918],[760,980]])}${coord(870,850,H.num(1000,9999,3))}
+  ${coord(900,1080,H.num(100,999,3))}${coord(80,1180,H.num(100,999,3))}
+  <div class="abs" style="left:790px;top:1110px;display:flex;gap:10px;align-items:center;z-index:6">
+    <div class="qr" style="width:88px"><img src="${b.qr}"></div>
+    <div class="coord" style="line-height:1.6">${b.name}<br>${b.wa}<br>${b.site}</div></div>
+  <div class="abs" style="left:40px;top:1230px;display:flex;gap:10px;align-items:center"><span class="mk" style="width:26px;height:26px"></span><span class="coord" style="letter-spacing:3px">${b.name}</span></div>`;
+},
+news(g,b){
+  const n=H.news(), S=n.src, t=n.table, promo=n.dir==='games';
+  const main=t?`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;background:rgba(24,25,27,.8);padding:18px 22px">
+      <table style="width:100%;border-collapse:collapse">
+        <tr>${t.head.map(h=>`<th style="font:500 13px 'IBM Plex Mono';color:#a9b0b5;text-align:left;text-transform:lowercase;border-bottom:1.5px solid #dfe3e6;padding:6px 6px 10px">${h}</th>`).join('')}</tr>
+        ${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="border-bottom:1px solid rgba(223,227,230,.25);padding:${i===3?'0':'0'} 6px;height:56px;${i===0||i>=4?"font-family:Anton;font-size:26px":i===3?"font:400 13px 'IBM Plex Mono';color:#cfd3d6":"font:400 17px 'IBM Plex Mono'"}">${c}</td>`).join('')}</tr>`).join('')}
+      </table></div>`
+    :`<div class="abs" style="left:120px;top:96px;width:840px;height:600px;border:1.5px solid #dfe3e6;overflow:hidden;background:#111">${H.nimg(n,'blur(26px) brightness(.4) grayscale(.7)')}</div>`;
+  const strip=t?`<div class="abs" style="left:60px;top:990px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${t.after.map(x=>`<div class="pbox" style="padding:8px 14px;justify-content:flex-start;align-items:center;height:84px"><div class="p" style="font-size:48px">${x[2]}</div><div><div class="n">${x[0].toLowerCase()}</div><div class="d">${x[1]} · ${x[3]}<br>= ${x[4]} ◆/coa</div></div></div>`).join('')}</div>`
+    :`<div class="abs strip" style="left:60px;top:1000px;width:960px;height:76px">${[0,1,2,3].map(i=>`<div style="background-image:url(${S});background-position:${-i*240}px 42%;background-size:960px auto"></div>`).join('')}</div>`;
+  return `${arcs()}${corners(promo?['TOP UP',n.tag,'ONLINE',b.name]:['LEAK',n.tag,'MLBB',b.name])}
+  ${main}
+  ${tag(150,76,t?'draw . plan':`${n.title.toLowerCase()} . image`)}
+  ${t?'':`${crop(30,260,140,120,S,-160,-160,620)}${lead([[170,320],[240,320]])}${coord(30,388,H.num(1000,9999,3))}`}
+  ${t?'':`${crop(910,470,140,140,S,-330,-280,700)}${lead([[910,540],[840,540]])}${coord(930,618,'-'+H.num(10,99,3))}`}
+  ${tag(800,720,t?'cost . scan':promo?'top up . scan':'skin . scan')}${lead([[880,720],[880,700]])}
+  ${coord(60,720,H.num(100,999,3))}
+  <div class="abs title" style="left:0;width:1080px;text-align:center;top:752px;font-size:${H.fit(n.title,150,960,.46)}px">${n.title}</div>
+  <div class="abs sig" style="left:780px;top:870px;transform:rotate(-8deg)">by hokaistore</div>
+  <div class="abs" style="left:0;width:1080px;text-align:center;top:900px"><span class="tag" style="font-size:${H.fit(n.sub,18,900,.6)}px">${n.sub}</span></div>
+  <div class="abs para" style="left:90px;top:946px;width:900px;text-align:center">${n.caption}${n.credit?` <i style="color:#a9b0b5">${n.credit}.</i>`:''}</div>
+  ${strip}
+  <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>
+  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">top up . ${(n.unit||"diamond").toLowerCase()} · instant . delivery<br>pick . pay . play · ${b.site}</div>
+  <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
+    <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
+    <div class="coord" style="line-height:1.6">scan . buy<br>${b.site}</div></div>`;
+},
+packages(g,b){
+  const A=g.art.wind;
+  const n=g.packages.length, two=n>7;
+  const colN=two?Math.ceil(n/2):n, top0=420, gap=Math.min(118,(1180-top0)/colN);
+  let boxes='';
+  g.packages.forEach((p,i)=>{
+    const right=!two||i>=colN, k=right&&two?i-colN:i;
+    const y=top0+k*gap, x=right?620:40, w=420;
+    boxes+=`<div class="abs pbox" style="left:${x}px;top:${y}px;width:${w}px;z-index:5"><div><div class="n">${p.name.toLowerCase()} . ${p.unit?'star':'rank'}</div><div class="d">${p.detail}</div></div><div class="p">${p.price}<small>${p.unit||''}</small></div></div>`;
+    const ax=right?620:460, ay=y+34, hx=right?560:520, hy=440+((i*67)%560);
+    boxes+=lead([[ax,ay],[hx,hy]]);
+    boxes+=coord(right?x+w-120:x,y-20,H.num(100,999,3)+'x');
+  });
+  return `${arcs()}${corners(['GRANDMASTER','EPIC','LEGEND','MYTHIC'])}
+  <div class="abs title" style="left:0;width:1080px;text-align:center;top:100px;font-size:170px">${g.packTitle}</div>
+  <div class="abs sig" style="left:640px;top:230px;transform:rotate(-8deg)">by hokaistore</div>
+  <div class="abs para" style="left:140px;top:290px;width:800px;text-align:center">${g.packSub}. Price is per rank tier unless marked per star. Send your current rank and target on WhatsApp and we will quote the total.</div>
+  <img class="abs xray" src="${A}" style="left:${two?260:140}px;top:400px;width:${two?560:520}px">
+  ${boxes}
+  <div class="abs" style="left:40px;top:1200px;display:flex;gap:12px;align-items:center;z-index:6">
+    <div class="qr" style="width:80px"><img src="${b.qr}"></div>
+    <div class="coord" style="line-height:1.6">${b.name}<br>WA ${b.wa}<br>${b.site}</div></div>
+  <div class="abs" style="right:40px;top:1230px;display:flex;gap:10px;align-items:center"><span class="mk" style="width:26px;height:26px"></span><span class="coord" style="letter-spacing:3px">${b.name}</span></div>`;
+}};
+</script></body></html>

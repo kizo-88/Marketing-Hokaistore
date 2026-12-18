@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 2 · Purple HUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Playfair+Display:wght@600;700&family=Libre+Caslon+Text&family=Chakra+Petch:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--a:#b23cff;--glow:#d48bff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:#0c0a10;overflow:hidden;color:#eee;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.bgblur{inset:-60px;background-size:cover;background-position:center;filter:blur(30px) brightness(.35) saturate(1.4);opacity:.9}
+.digits{font-family:'Chakra Petch';font-weight:600;color:var(--a);text-shadow:0 0 18px var(--a)}
+.panel-clip img{filter:saturate(1.15) contrast(1.05)}
+.cornerT{font:700 26px 'Playfair Display';letter-spacing:1px;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.cornerT b{font-size:52px;display:inline-block;margin-top:4px}
+.vbox{writing-mode:vertical-rl;transform:rotate(180deg);font:700 18px 'Playfair Display';letter-spacing:2px;border:1.5px solid rgba(225,225,235,.55);padding:12px 6px;background:rgba(0,0,0,.35);text-transform:uppercase}
+.big{font-family:'Exo 2';font-weight:900;font-style:italic;font-size:132px;line-height:.86;color:var(--a);letter-spacing:-2px;text-transform:uppercase;-webkit-text-stroke:2px #1a1020;text-shadow:5px 5px 0 rgba(0,0,0,.45)}
+.subt{font:700 30px 'Playfair Display';text-transform:uppercase;letter-spacing:.5px}
+.body{font-size:11.5px;line-height:1.45;color:#cfcfd6;text-align:justify}
+.vtext{writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px 'Chakra Petch';letter-spacing:3px;color:#bbb;text-align:center}
+.thumb{width:150px;height:62px;overflow:hidden;border:1.5px solid #ddd}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.bpill{display:inline-flex;align-items:center;gap:10px;border:1.5px solid #ddd;border-radius:30px;padding:8px 18px;font:600 16px 'Chakra Petch';letter-spacing:2px}
+.bpill .mk{width:22px;height:22px;background:#fff;-webkit-mask:var(--mark) center/contain no-repeat}
+.chev{color:var(--a);letter-spacing:-1px;font-family:'Chakra Petch'}
+.rt{font:700 30px 'Playfair Display';text-transform:uppercase}
+.rt2{font:700 30px 'Playfair Display';text-transform:uppercase;display:flex;gap:16px;align-items:center;justify-content:flex-end}
+.qr{background:#fff;padding:5px;border-radius:6px}.qr img{width:86px;display:block}
+.pcard{position:relative;padding:calc(26px * var(--fs)) 28px}
+.pidx{position:absolute;right:22px;top:14px;font:600 13px 'Chakra Petch';color:#999;letter-spacing:2px}
+.pname{position:relative;font:700 calc(34px * var(--fs)) 'Playfair Display';text-transform:uppercase;line-height:1.05;max-width:72%}
+.pdet{position:relative;font:500 calc(16px * var(--fs)) 'Chakra Petch';color:#aaa;letter-spacing:1px;margin-top:6px;text-transform:uppercase}
+.pprice{position:absolute;right:24px;bottom:16px;font-family:'Exo 2';font-weight:900;font-style:italic;font-size:calc(72px * var(--fs));color:var(--a);line-height:1}
+.pprice small{font-size:20px;color:#ddd;margin-left:4px}
+.pbar{position:absolute;left:26px;bottom:20px;width:90px;height:8px;border-radius:4px;background:var(--a)}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
+<script>window.THEME={accent:'#b23cff',panelBg:'#140b1e',plateA:'#1e1c22',plateB:'#3a3640',art:'void',thumbArt:'crimson',
+kicker1:'THE LAND OF DAWN',kicker2:'LEGEND ---',split:t=>{const w=t.split(' ');return w.length>1?[w[0],w.slice(1).join(' ')]:[t.slice(0,Math.ceil(t.length/2)),t.slice(Math.ceil(t.length/2))]}};</script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script src="_hud.js"></script>
+</body></html>

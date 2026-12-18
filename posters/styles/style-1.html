@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Style 1 · Editorial War</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Oswald:wght@400;500;600&family=Libre+Caslon+Text:ital@0;1&family=Noto+Serif+JP:wght@600&family=IBM+Plex+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;width:1080px;height:1350px;overflow:hidden}
+#poster{position:relative;width:1080px;height:1350px;background:#f3f2ef;overflow:hidden;color:#111;font-family:'Libre Caslon Text',serif}
+#poster::after{content:"";position:absolute;inset:0;background:url(../assets/noise.png);opacity:.05;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+.abs{position:absolute}
+.red{color:#e1251b}
+/* rulers */
+.ruler-top{left:60px;right:0;top:0;height:46px}
+.ruler-left{left:0;top:46px;bottom:60px;width:110px}
+.ruler-left .row{position:absolute;left:0;display:flex;align-items:center;gap:8px;font:400 14px 'Libre Caslon Text';}
+.ruler-left .row i{display:block;height:1.5px;background:#111;width:18px}
+.ruler-left .row.r{color:#e1251b}.ruler-left .row.r i{background:#e1251b}
+.vline{left:60px;top:0;bottom:60px;width:1.5px;background:#111}
+.dash-h{left:0;right:0;height:0;border-top:2px dashed #111}
+.dash-v{top:0;bottom:0;width:0;border-left:2px dashed #111}
+.dot-box{border:1.4px dashed #555}
+.giant{font-family:'Bodoni Moda';font-weight:900;color:#141a2a;transform-origin:left top;line-height:.8;letter-spacing:-2px}
+.num{font-family:Anton;line-height:.85;color:#0c0c0c}
+.cap{font-family:Oswald;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.para{font-size:11.5px;line-height:1.42;text-align:justify;color:#222}
+.para p{margin-bottom:9px}
+.formula{font:400 12px 'IBM Plex Mono';color:#e1251b;white-space:nowrap}
+.jp{writing-mode:vertical-rl;font:600 34px 'Noto Serif JP';color:#e1251b;letter-spacing:6px}
+.photo{background:#111;overflow:hidden;box-shadow:6px 8px 14px rgba(0,0,0,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.4) brightness(.95)}
+.circ{border-radius:50%;overflow:hidden;border:3px solid #f3f2ef;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.circ img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.15)}
+.hero{filter:grayscale(1) contrast(1.45) brightness(1.02)}
+.label{font-family:Anton;font-size:30px;letter-spacing:1px}
+.label b{display:inline-block;width:56px;height:2px;background:#111;vertical-align:middle;margin:0 10px 6px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Anton;font-size:30px;letter-spacing:2px}
+.brand .mk{width:40px;height:40px;background:#111;-webkit-mask:var(--mark) center/contain no-repeat}
+.bars i{display:inline-block;height:8px;background:#111;margin-left:34px}
+.rubble{left:0;right:0;bottom:0;height:240px;background:linear-gradient(to top,#0b0b0b 0%,#0b0b0b 45%,rgba(11,11,11,.8) 65%,transparent 100%);z-index:2}
+.z{z-index:6}
+.ticker{font-family:Oswald;font-weight:400;color:#f3f2ef;font-size:24px;letter-spacing:1px;white-space:nowrap;text-transform:uppercase;transform:scaleY(1.25)}
+.qr{background:#fff;padding:6px;border:1.5px solid #111}
+.qr img{display:block;width:100%}
+/* packages */
+.prow{display:grid;grid-template-columns:62px 1fr auto;align-items:end;border-bottom:1.5px solid #111;padding:14px 0 10px}
+.prow .rn{font:400 16px 'Libre Caslon Text';color:#e1251b;padding-bottom:6px}
+.prow .nm{font-family:'Bodoni Moda';font-weight:700;font-size:30px;line-height:1;color:#141a2a}
+.prow .dt{font:italic 14px 'Libre Caslon Text';color:#555;margin-top:6px}
+.prow .pr{font-family:Anton;font-size:64px;line-height:.9;text-align:right}
+.prow .pr small{font-size:22px;font-family:Oswald;color:#e1251b;margin-left:4px}
+/* dense list for long price lists */
+.dense{display:grid;grid-auto-flow:column;column-gap:34px;background:rgba(243,242,239,.86)}
+.crow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #111;gap:8px;padding:0 2px}
+.crow .nm{flex:1;min-width:0;font-family:'Bodoni Moda';font-weight:700;color:#141a2a;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .nm i{font:italic 400 .6em 'Libre Caslon Text';color:#e1251b;margin-left:6px}
+.crow .pr{font-family:Anton;line-height:1;white-space:nowrap}
+.dense.full .crow .nm{font-family:Oswald;font-weight:500;letter-spacing:.2px}
+.dense.full .crow{border-bottom-width:.8px}
+.crow.hot{background:#e1251b;color:#fff;padding:0 6px}.crow.hot .nm,.crow.hot .pr{color:#fff}
+.cgrp{display:flex;align-items:flex-end;font-family:Oswald;font-weight:600;color:#e1251b;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #e1251b}
+/* news */
+.npanel{background:#111;overflow:hidden;box-shadow:8px 10px 18px rgba(0,0,0,.35)}
+.npanel .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.2)}
+.npanel .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ntag{font-family:Anton;letter-spacing:2px;color:#f3f2ef;background:#e1251b;padding:6px 16px 4px}
+.nsub{font-family:'Bodoni Moda';font-weight:700;font-style:italic;color:#e1251b;white-space:nowrap}
+.ntab{width:100%;border-collapse:collapse;font-family:Oswald}
+.ntab th{font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;color:#e1251b;text-align:left;border-bottom:2px solid #e1251b;padding:6px 8px}
+.ntab td{font-size:20px;border-bottom:1px solid #111;padding:4px 8px;color:#141a2a}
+.ntab td.b{font-family:Anton;font-size:26px}
+.ntab td.s{font-family:'Libre Caslon Text';font-size:15px;color:#444}
+.nbox{border:1.5px solid #111;background:rgba(243,242,239,.9);padding:12px 14px;text-align:center}
+</style></head>
+<body><div id="poster"></div>
+<script src="../data/games.js"></script>
+<script src="../data/news.js"></script>
+<script src="../assets/mark-data.js"></script>
+<script src="_base.js"></script>
+<script>
+const roman=["V","X","XV","XX","XXV","XXX","XXXV","XL","XLV","L","LV","LX","LXV","LXX","LXXV","LXXX","LXXXV","XC","XCV","C","CV","CX","CXV","CXX","CXXV","CXXX","CXXXV","CXL"];
+function frame(){
+  // top ruler
+  let t='';for(let x=0;x<1020;x+=12){const h=x%60===0?34:(x%30===0?22:13);t+=`<rect x="${x}" y="0" width="1.5" height="${h}" fill="#111"/>`}
+  let left=roman.map((r,i)=>`<div class="row ${i%2?'r':''}" style="top:${i*44.5}px"><i></i>${r}</div>`).join('');
+  return `<svg class="abs ruler-top" width="1020" height="46">${t}<rect x="0" y="44" width="1020" height="1.5" fill="#111"/></svg>
+  <div class="abs vline"></div><div class="abs ruler-left">${left}</div>`;
+}
+function orbits(list,dots){
+  // list of [cx,cy,r]; dots [x,y,label]
+  const c=list.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>`).join('');
+  const d=dots.map(([x,y,l])=>`<circle cx="${x}" cy="${y}" r="5" fill="#111"/>${l?`<text x="${x+10}" y="${y-8}" font-family="Libre Caslon Text" font-size="15" fill="#e1251b">${l}</text>`:''}`).join('');
+  return `<svg class="abs" style="left:0;top:0" width="1080" height="1350">${c}${d}</svg>`;
+}
+function constellation(x0,y0){
+  const pts=[[0,0],[70,30],[40,85],[95,120],[60,175],[110,230],[70,290],[120,340],[80,400]];
+  let s='',lines='';pts.forEach((p,i)=>{const[x,y]=[x0+p[0],y0+p[1]];const r=10+((i*7)%14);
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#f3f2ef" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3" fill="#111" stroke="#f3f2ef"/>
+    <text x="${x+r+4}" y="${y+4}" font-family="Libre Caslon Text" font-size="14" fill="#e1251b">${H.num(10,99,0)}.${H.num(100,999,0)}.${H.num(100,999,0)}</text>`;
+    if(i)lines+=`L${x} ${y}`;else lines=`M${x} ${y}`});
+  return `<svg class="abs" style="left:0;top:0" width="1080" height="1350"><path d="${lines}" stroke="#f3f2ef" stroke-width="1.4" fill="none"/><path d="${lines}" stroke="#111" stroke-width=".8" fill="none"/>${s}</svg>`;
+}
+const brand=(b)=>`<div class="brand"><span class="mk"></span>${b.name}</div>`;
+
+window.STYLE={
+front(g,b){
+  return `${frame()}
+  ${orbits([[640,640,330],[420,250,250],[560,1000,260],[820,420,190],[300,860,210]],
+    [[420,500,'102.781.003'],[588,92,'701.889.401'],[350,1060,''],[902,250,''],[200,700,''],[830,610,'']])}
+  <div class="abs dash-h" style="top:620px"></div><div class="abs dash-v" style="left:640px"></div>
+  <div class="abs dot-box" style="left:320px;top:300px;width:560px;height:850px"></div>
+
+  <div class="abs" style="left:140px;top:70px;font-size:17px">BANG BANG!</div>
+  <div class="abs num" style="left:130px;top:100px;font-size:150px">5V5</div>
+  <div class="abs giant" style="left:372px;top:50px;font-size:300px;transform:scaleX(.53)">${g.short}</div>
+  <div class="abs cap" style="left:470px;top:330px;font-size:15px;transform:scaleY(1.2)">${g.tagline}</div>
+  <div class="abs formula" style="left:170px;top:255px">DMG = ATK × (1 − DEF ÷ (DEF + 120))  ·  ΔMMR = K(S − E)</div>
+  <div class="abs formula" style="left:360px;top:420px">|Ψ⟩ = α|0⟩ + β|1⟩ ⟨α|β⟩ ∝ ★ star</div>
+  <div class="abs formula" style="left:350px;top:845px">◆ = n × 1.1  ·  E = mc²</div>
+
+  <div class="abs circ" style="left:240px;top:390px;width:116px;height:116px"><img src="${g.art.gold}" style="object-position:55% 8%;transform:scale(1.9);transform-origin:55% 10%"></div>
+  <div class="abs circ" style="left:320px;top:480px;width:72px;height:72px"><img src="${g.art.noir}" style="object-position:50% 6%;transform:scale(2.4);transform-origin:50% 6%"></div>
+
+  <div class="abs para" style="left:868px;top:70px;width:118px;font-size:10.5px">
+    <p>${g.blurb}</p></div>
+  <div class="abs jp" style="left:1000px;top:70px">${g.taglineJP}</div>
+  <div class="abs" style="left:850px;top:46px">${''}</div>
+  <div class="abs photo" style="left:820px;top:470px;width:220px;height:300px"><img src="${g.art.void}" style="object-position:50% 15%"></div>
+  <div class="abs label z" style="left:850px;top:785px">Q2<b></b>DIAMOND</div>
+
+  <div class="abs photo" style="left:130px;top:690px;width:180px;height:220px"><img src="${g.art.noir}" style="object-position:50% 20%"></div>
+  <div class="abs label z" style="left:150px;top:925px">Q1<b></b>RANK</div>
+
+  <img class="abs hero" src="${g.art.crimson}" style="left:300px;top:470px;width:700px">
+  ${constellation(660,700)}
+
+  <div class="abs para" style="left:130px;top:1000px;width:250px">
+    <p>${g.steps.map((s,i)=>`<b class="red">${H.pad(i+1)}</b> ${s}`).join(' &nbsp; ')}</p></div>
+  <div class="abs z" style="left:132px;top:1052px;font-size:19px;letter-spacing:1px">${g.offerSmall}</div>
+  <div class="abs giant z" style="left:120px;top:1088px;font-size:185px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">${g.offerBig}</div>
+  <div class="abs rubble"></div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ INSTANT DELIVERY › ${g.offer2} ‹ BUY ON ${b.site}</div>
+
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>
+  <div class="abs z" style="right:40px;top:1180px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
+  <div class="abs z" style="right:40px;top:1120px">${brand(b)}</div>
+  <div class="abs formula" style="left:700px;top:1010px">ñ_FD = 1/(e^(β(ε−μ))+1)</div>`;
+},
+news(g,b){
+  const q=new URLSearchParams(location.search), n=window.NEWS.find(x=>x.id===q.get('id'))||window.NEWS[0];
+  const idx=window.NEWS.indexOf(n)+1, src=f=>'../assets/news/'+f;
+  let body;
+  if(n.table){
+    const t=n.table;
+    body=`<div class="abs" style="left:130px;top:372px;width:910px;background:rgba(243,242,239,.88)">
+      <table class="ntab"><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>
+      ${t.rows.map(r=>`<tr><td class="b" style="font-size:22px">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="s">${r[3]}</td><td class="b">${r[4]}</td><td class="b red">${r[5]}</td></tr>`).join('')}</table>
+      <div class="cgrp" style="font-size:17px;margin:22px 0 10px;height:30px">After the 52-draw plan</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">${t.after.map(a=>`<div class="nbox">
+        <div class="cap" style="font-size:15px">${a[0]} · ${a[1]}</div>
+        <div style="font-family:Anton;font-size:52px;line-height:1.05">${a[2]} <span style="font-size:20px;font-family:Oswald">DRAWS</span></div>
+        <div style="font:italic 14px 'Libre Caslon Text';color:#555">${a[3]}</div>
+        <div style="font-family:Anton;font-size:26px;color:#e1251b;border-top:1px solid #111;margin-top:8px;padding-top:6px">= ${a[4]} ◆/COA</div></div>`).join('')}</div></div>
+      <div class="abs circ" style="left:884px;top:128px;width:150px;height:150px"><img src="${src(n.art)}" style="object-position:50% 30%;transform:scale(2.6);transform-origin:50% 28%"></div>`;
+  }else{
+    body=`<div class="abs dot-box" style="left:150px;top:392px;width:910px;height:720px"></div>
+      <div class="abs npanel" style="left:130px;top:372px;width:910px;height:720px"><img class="bg" src="${src(n.img)}"><img class="fg" src="${src(n.img)}" style="object-fit:${n.cover?'cover':'contain'};object-position:${n.fit||'50% 50%'}"></div>
+      <div class="abs label z" style="left:148px;top:340px;font-size:22px">FIG. ${H.pad(idx)}<b style="width:40px"></b>${n.tag}</div>`;
+  }
+  return `${frame()}
+  ${orbits([[880,250,210],[240,1000,230],[620,160,150]],[[700,95,'112.026.012'],[1010,420,''],[360,1180,'']])}
+  <div class="abs dash-h" style="top:330px"></div><div class="abs dash-v" style="left:820px;bottom:auto;height:330px"></div>
+  <div class="abs" style="left:140px;top:66px;font-size:17px">${n.kicker}</div>
+  <div class="abs giant" id="ntitle" style="left:126px;top:96px;font-size:230px;transform:scaleX(.53);white-space:nowrap">${n.title}</div>
+  <div class="abs nsub" id="nsub" style="left:140px;top:282px;font-size:30px">${n.sub}</div>
+  <div class="abs ntag z" style="right:60px;top:70px;font-size:26px">${n.tag}</div>
+  ${n.table?'':`<div class="abs num" style="right:60px;top:122px;font-size:96px">${H.pad(idx)}</div>`}
+  <div class="abs jp" style="left:1010px;top:240px;font-size:22px;letter-spacing:3px">${n.jp||''}</div>
+  ${body}
+  <div class="abs para" style="left:130px;top:${n.table?1110:1104}px;width:660px;font-size:15px;line-height:1.45;text-align:left;z-index:3;background:#f3f2ef;padding:2px 6px 0 0">
+    <p>${n.caption}${n.credit?` <i style="color:#777">${n.credit}.</i>`:''}</p></div>
+  <div class="abs rubble" style="height:200px"></div>
+  <div class="abs z" style="left:130px;top:1196px;color:#f3f2ef;font-family:Anton;font-size:40px;letter-spacing:1px;line-height:1">TOP UP DIAMOND <span class="red">· INSTANT</span></div>
+  <div class="abs z" style="left:132px;top:1244px;color:#f3f2ef;font-family:Oswald;font-size:17px;letter-spacing:1px">ORDER ON WHATSAPP · ${b.site.toUpperCase()}</div>
+  <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">MOBILE LEGENDS ‹ ${n.kicker} › ${b.site} › WA ${b.wa}</div>
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
+},
+after(kind){
+  if(kind!=='news')return;
+  const t=document.getElementById('ntitle'), maxW=document.querySelector('.ntab')?620:t.textContent.length>6?680:640;
+  let fs=230;while(t.scrollWidth*.53>maxW&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
+  t.style.top=(96+(230-fs)*.8)+'px';
+  const s=document.getElementById('nsub');let ss=30;while(s.scrollWidth>660&&ss>18){ss--;s.style.fontSize=ss+'px'}
+},
+packages(g,b){
+  const n=g.packages.length, dense=n>8, full=n>40;
+  let list;
+  if(dense){
+    // items plus group headings, flowed top-to-bottom then left-to-right
+    // in full mode the first group (passes, promos) gets its own full-width strip
+    const firstG=g.packages[0].group, strip=full&&firstG&&g.packages.some(p=>p.group!==firstG)?g.packages.filter(p=>p.group===firstG):[];
+    const rest=strip.length?g.packages.filter(p=>p.group!==firstG):g.packages;
+    const items=[];let last=null;
+    rest.forEach(p=>{if(p.group&&p.group!==last){items.push({h:p.group});last=p.group}items.push(p)});
+    const sCols=4, sRows=Math.ceil(strip.length/sCols), sH=strip.length?26+sRows*40+14:0;
+    const stripHtml=strip.length?`<div class="abs" style="left:120px;top:272px;width:920px;background:rgba(243,242,239,.86)">
+      <div class="cgrp" style="font-size:15px;height:26px">${firstG}</div>
+      <div style="display:grid;grid-template-columns:repeat(${sCols},minmax(0,1fr));grid-auto-rows:40px;column-gap:24px">${strip.map(it=>`<div class="crow${it.hot?' hot':''}"><div class="nm" style="font-family:Oswald;font-weight:500;font-size:19px">${it.name}</div><div class="pr" style="font-size:24px">${it.price}</div></div>`).join('')}</div></div>`:'';
+    const cols=full?5:items.length>26?3:2, R=Math.ceil(items.length/cols), H0=full?850-sH:680, rh=H0/R, fs=Math.min(30,rh*(full?.62:.5));
+    list=stripHtml+`<div class="abs dense${full?' full':''}" style="left:120px;top:${full?272+sH:395}px;width:920px;height:${H0}px;grid-template-rows:repeat(${R},1fr);grid-template-columns:repeat(${cols},minmax(0,1fr))">${items.map(it=>it.h
+      ?`<div class="cgrp" style="font-size:${fs*.62}px">${it.h}</div>`
+      :`<div class="crow${it.hot?' hot':''}"><div class="nm" style="font-size:${fs*(full?.78:.66)}px">${it.name}${it.detail?`<i>${it.detail}</i>`:''}</div><div class="pr" style="font-size:${fs*.92}px">${it.price}</div></div>`).join('')}</div>`;
+  }else{
+    const rows=g.packages.map((p,i)=>`<div class="prow"><div class="rn">${roman[i*2+1]||''}</div>
+    <div><div class="nm">${p.name}</div><div class="dt">${p.detail}</div></div>
+    <div class="pr">${p.price}${p.unit?`<small>${p.unit}</small>`:''}</div></div>`).join('');
+    list=`<div class="abs" style="left:130px;top:400px;width:640px;background:rgba(243,242,239,.82)">${rows}</div>
+  <div class="abs para" style="left:130px;top:${420+n*96}px;width:330px"><p>${g.packNote} ${g.steps.map((s,i)=>`<b class="red">${H.pad(i+1)}</b> ${s}`).join(' ')}</p></div>`;
+  }
+  return `${frame()}
+  ${orbits([[860,330,250],[200,900,240],[780,1050,300],[520,180,170]],[[640,180,'447.120.882'],[1000,520,''],[330,1120,'618.004.271'],[700,760,'']])}
+  <div class="abs dash-h" style="top:${full?258:370}px"></div><div class="abs dash-v" style="left:760px"></div>
+  <div class="abs" style="left:140px;top:70px;font-size:17px">PRICE LIST · ${g.short}</div>
+  <div class="abs num" style="left:130px;top:100px;font-size:${full?110:150}px">${H.pad(n)}</div>
+  <div class="abs giant" style="left:320px;top:${full?62:60+(205-Math.min(205,1700/g.packTitle.length))*.8}px;font-size:${full?Math.min(150,1500/g.packTitle.length):Math.min(205,1700/g.packTitle.length)}px;transform:scaleX(.53);white-space:nowrap">${g.packTitle.split(' ')[0]} <span style="color:#e1251b">${g.packTitle.split(' ').slice(1).join(' ')}</span></div>
+  <div class="abs cap" style="left:340px;top:${full?205:300}px;font-size:15px;transform:scaleY(1.2)">${g.packSub} · ${g.packCap}</div>
+  <img class="abs hero" src="${g.art.crimson}" style="left:640px;top:520px;width:560px;opacity:${dense?.35:.95}">
+  ${list}
+  <div class="abs jp" style="left:${full?998:990}px;top:${full?64:90}px;${full?'font-size:24px;letter-spacing:2px':''}">${g.taglineJP}</div>
+  <div class="abs formula" style="left:140px;top:${full?236:360}px">${g.formula||'◆ × n = total  ·  ΔMMR = K(S − E)'}</div>
+  <div class="abs rubble"></div>
+  <div class="abs giant z" style="left:120px;top:${full?1140:1098}px;font-size:${full?140:175}px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">${g.packBig}</div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${g.title} ‹ BUY ON ${g.packUrl||b.site}</div>
+  <div class="abs z" style="right:40px;top:1180px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>
+  ${dense?'':`<div class="abs" style="left:800px;top:400px">${brand(b)}</div>`}`;
+}};
+</script></body></html>
