@@ -1,3 +1,52 @@
+<!-- dotart-readme -->
+<div align="center">
+
+```
+⣿⣿⡆⠀⣾⣿⡇⠀⠀⠀⣾⣿⣇⠀⠀⠀⢸⣿⠿⠿⣷⣦⡀⠀⢸⣿⠀⠀⣰⣿⠇⠀⢸⣿⠿⠿⠿⠿⠇⠀⠿⠿⢿⣿⡿⠿⠇⠀⠸⠿⢿⣿⡿⠿⠀⠀⣾⣿⣇⠀⠀⣿⡇⠀⢠⣶⡿⠿⣿⣦⡀
+⣿⡏⣿⢰⡟⣿⡇⠀⠀⢸⣿⢹⣿⡀⠀⠀⢸⣿⠀⠀⠈⣿⡇⠀⢸⣿⠀⢠⣿⠏⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⣿⡟⣿⡄⠀⣿⡇⠀⣾⣿⠀⠀⠈⠛⠃
+⣿⡇⠹⠿⠃⣿⡇⠀⠀⣿⡏⠀⣿⣇⠀⠀⢸⣿⣶⣶⣾⠟⠁⠀⢸⣿⠿⣿⣯⠀⠀⠀⢸⣿⠿⠿⠿⠿⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⣿⣿⠸⣿⠀⣿⡇⠀⣿⣿⠀⣶⣶⣶⡆
+⣿⡇⠀⠀⠀⣿⡇⠀⢸⣿⠿⠿⢿⣿⡀⠀⢸⣿⠀⠸⣿⣆⠀⠀⢸⣿⠀⠘⣿⣇⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⣿⣿⠀⢻⣧⣿⡇⠀⢿⣿⠀⠀⢨⣿⡇
+⣿⡇⠀⠀⠀⣿⡇⠀⣿⡟⠀⠀⠀⣿⣇⠀⢸⣿⠀⠀⠹⣿⡆⠀⢸⣿⠀⠀⠘⣿⣆⠀⢸⣿⣶⣶⣶⣶⡆⠀⠀⠀⢸⣿⠀⠀⠀⠀⢰⣶⣾⣿⣷⣶⠀⠀⢿⡿⠀⠈⢿⣿⡇⠀⠘⠿⣷⣶⣿⠟⠁
+```
+
+**Hokaistore is an e-commerce web application built with Next.js and TypeScript, aimed at providing an intuitive shopping experience with sleek design and fast performance.**
+
+`Next.js` · `React` · `Tailwind CSS` · `TypeScript` · `Three.js`
+
+```
+● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ● ○ ○ ●
+```
+
+</div>
+
+## ● At a glance
+
+| | |
+|---|---|
+| **Repo** | [kizo-88/Marketing-Hokaistore](https://github.com/kizo-88/Marketing-Hokaistore) |
+| **Stack** | Next.js, React, Tailwind CSS, TypeScript, Three.js |
+
+## ● Quick start
+
+```bash
+npm install
+npm run dev
+npm run build    # production build
+```
+
+## ● What is where
+
+| Path | Purpose |
+|---|---|
+| `app/` | application code |
+| `components/` | UI components |
+| `data/` | data files |
+| `lib/` | shared library code |
+| `package.json` | dependencies and scripts |
+| `public/` | static assets |
+
+---
+
 
 ---
 
