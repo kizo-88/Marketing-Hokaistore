@@ -30,6 +30,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
+<script src="../data/socmed.js"></script>
 <script src="../data/promos.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
@@ -100,6 +101,38 @@ news(g,b){
   <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
     <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
     <div class="coord" style="line-height:1.6">scan . buy<br>${b.site}</div></div>`;
+},
+smm(g,b){
+  const n=H.news(), R=n.rows, multi=R.some(r=>r[0]), tot=!!n.table;
+  const cheapest=Math.min(...R.map(r=>+r[4]));
+  const rowH=Math.min(76,520/R.length);
+  const th=(t,a='left')=>`<th style="font:500 13px 'IBM Plex Mono';color:#a9b0b5;text-align:${a};text-transform:lowercase;border-bottom:1.5px solid #dfe3e6;padding:4px 8px 10px">${t}</th>`;
+  const table=`<div class="abs" style="left:60px;top:372px;width:960px;border:1.5px solid #dfe3e6;background:rgba(24,25,27,.8);padding:16px 22px 10px;z-index:3">
+    <table style="width:100%;border-collapse:collapse">
+      <tr>${th('')}${multi?th('platform'):''}${th('service')}${th('details')}${th('min','right')}${th(tot?'order total':'rm / 1k','right')}</tr>
+      ${R.map(r=>`<tr style="height:${rowH}px;${+r[4]===cheapest&&!tot?'background:rgba(223,227,230,.08)':''}">
+        <td style="width:40px;padding:0 8px;color:#cfd3d6;border-bottom:1px solid rgba(223,227,230,.25)">${H.icon(r[1])}</td>
+        ${multi?`<td style="font:500 14px 'IBM Plex Mono';letter-spacing:1px;text-transform:uppercase;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[0]}</td>`:''}
+        <td style="font-family:Anton;font-size:26px;letter-spacing:.5px;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[1].toUpperCase()}</td>
+        <td style="font:400 13px 'IBM Plex Mono';color:#cfd3d6;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25)">${r[2]}</td>
+        <td style="font:400 13px 'IBM Plex Mono';color:#a9b0b5;text-align:right;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[3]}</td>
+        <td style="font-family:Anton;font-size:34px;text-align:right;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap"><span style="font:400 14px 'IBM Plex Mono';color:#a9b0b5;margin-right:4px">rm</span>${H.rm(r[4])}</td></tr>`).join('')}
+    </table></div>`;
+  const boxTop=372+34+38+rowH*R.length+28;
+  return `${arcs()}${corners(n.tags)}
+  <div class="abs title" style="left:0;width:1080px;text-align:center;top:92px;font-size:${H.fit(n.title,170,960,.46)}px">${n.title}</div>
+  <div class="abs sig" style="left:740px;top:214px;transform:rotate(-8deg)">by hokaistore</div>
+  <div class="abs" style="left:0;width:1080px;text-align:center;top:262px"><span class="tag" style="font-size:${H.fit(n.sub,17,900,.6)}px">${n.sub}</span></div>
+  <div class="abs para" style="left:120px;top:306px;width:840px;text-align:center">${n.caption}</div>
+  ${tag(92,352,n.kicker,6)}${coord(60,330,H.num(100,999,3))}${coord(930,330,'-'+H.num(10,99,3))}
+  ${table}
+  ${tag(92,boxTop-44,tot?'cost . scan':'best . price',6)}${coord(930,boxTop-22,H.num(100,999,3))}
+  <div class="abs" style="left:60px;top:${boxTop}px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;z-index:5">${n.hi.map(x=>`<div class="pbox" style="padding:8px 14px;justify-content:flex-start;align-items:center;height:84px;gap:14px"><div class="p" style="font-size:40px">${x[0]}</div><div><div class="n">${x[1]}</div><div class="d">${x[2]}</div></div></div>`).join('')}</div>
+  <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>
+  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">boost . views · likes · followers<br>paste . pay . grow · ${b.site}</div>
+  <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
+    <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
+    <div class="coord" style="line-height:1.6">scan . order<br>${b.site}</div></div>`;
 },
 packages(g,b){
   const A=g.art.wind;

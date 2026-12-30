@@ -71,10 +71,25 @@ body{background:#222;width:1080px;height:1350px;overflow:hidden}
 .ntab td.b{font-family:Anton;font-size:26px}
 .ntab td.s{font-family:'Libre Caslon Text';font-size:15px;color:#444}
 .nbox{border:1.5px solid #111;background:rgba(243,242,239,.9);padding:12px 14px;text-align:center}
+/* socmed boosting */
+.srow{display:grid;align-items:end;border-bottom:1.5px solid #111;column-gap:14px}
+.srow .rn{font:400 15px 'Libre Caslon Text';color:#e1251b;padding-bottom:8px}
+.srow .pl{font:600 13px Oswald;letter-spacing:1.5px;color:#e1251b;text-transform:uppercase}
+.srow .nm{font-family:'Bodoni Moda';font-weight:700;line-height:1.05;color:#141a2a}
+.srow .dt{font:italic 13.5px 'Libre Caslon Text';color:#555;margin-top:3px}
+.srow .mn{font:400 12px 'IBM Plex Mono';color:#777;text-align:right;padding-bottom:9px;white-space:nowrap}
+.srow .pr{font-family:Anton;line-height:.9;text-align:right;white-space:nowrap}
+.srow .pr small{font:500 16px Oswald;color:#e1251b;margin-left:3px}
+.srow .pr sup{font:500 18px Oswald;vertical-align:top;margin-right:2px;position:relative;top:4px}
+.srow.hot .pr{color:#e1251b}
+.exbox{border:1.5px solid #111;background:rgba(243,242,239,.92);padding:10px 14px}
+.exbox .l{font:500 14px Oswald;letter-spacing:.5px;text-transform:uppercase}
+.exbox .p{font-family:Anton;font-size:40px;line-height:1.05;color:#e1251b}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
+<script src="../data/socmed.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -190,7 +205,56 @@ news(g,b){
   <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">MOBILE LEGENDS ‹ ${n.kicker} › ${b.site} › WA ${b.wa}</div>
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
 },
+smm(g,b){
+  const n=H.news(), R=n.rows, two=R.length>9, multi=R.some(r=>r[0]);
+  const cheapest=Math.min(...R.map(r=>+r[4]));
+  const price=p=>`<sup>RM</sup>${H.rm(p)}<small>/1K</small>`;
+  let list;
+  if(two){
+    const half=Math.ceil(R.length/2), rh=Math.floor(700/half);
+    const col=(rows,off)=>rows.map((r,i)=>`<div class="srow ${+r[4]===cheapest?'hot':''}" style="grid-template-columns:34px 1fr auto;height:${rh}px;padding-bottom:8px">
+      <div class="rn">${H.pad(off+i+1)}</div>
+      <div><div class="pl">${r[0]}</div><div class="nm" style="font-size:24px">${r[1]}</div><div class="dt">${r[2]} · min ${r[3]}</div></div>
+      <div class="pr" style="font-size:44px">${price(r[4])}</div></div>`).join('');
+    list=`<div class="abs" style="left:130px;top:350px;width:910px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;background:rgba(243,242,239,.86)">
+      <div>${col(R.slice(0,half),0)}</div><div>${col(R.slice(half),half)}</div></div>`;
+  }else{
+    const rh=n.ex?Math.min(80,560/R.length):Math.min(88,700/R.length);
+    list=`<div class="abs" style="left:130px;top:350px;width:910px;background:rgba(243,242,239,.86)">${R.map((r,i)=>`<div class="srow ${+r[4]===cheapest?'hot':''}" style="grid-template-columns:34px ${multi?'112px ':''}1fr 90px 200px;height:${rh}px;padding-bottom:8px">
+      <div class="rn">${H.pad(i+1)}</div>${multi?`<div class="pl" style="padding-bottom:10px">${r[0]}</div>`:''}
+      <div><div class="nm" style="font-size:25px">${r[1]}</div><div class="dt">${r[2]}</div></div>
+      <div class="mn">min ${r[3]}</div>
+      <div class="pr" style="font-size:50px">${price(r[4])}</div></div>`).join('')}</div>
+      ${n.ex?`<div class="abs" style="left:130px;top:${350+rh*R.length+26}px;width:910px">
+        <div class="cgrp" style="font-size:16px;height:28px;margin-bottom:10px">Example orders</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${n.ex.map(e=>`<div class="exbox"><div class="l">${e[0]}</div><div class="p">${e[1]}</div></div>`).join('')}</div></div>`:''}`;
+  }
+  return `${frame()}
+  ${orbits([[880,260,220],[220,1000,230],[600,150,150]],[[690,95,'100.000.001'],[1010,470,''],[420,1190,'']])}
+  <div class="abs dash-h" style="top:334px"></div><div class="abs dash-v" style="left:376px;top:96px;height:238px"></div>
+  <div class="abs" style="left:140px;top:64px;font-size:17px">${n.kicker}</div>
+  <div class="abs cap red" style="left:138px;top:100px;font-size:14px;transform:scaleY(1.15);transform-origin:left top">${n.heroCap}</div>
+  <div class="abs num" style="left:128px;top:124px;font-size:118px">${n.hero}</div>
+  <div class="abs formula" style="left:140px;top:262px">RM = rate × qty ÷ 1000</div>
+  <div class="abs giant" id="stitle" style="left:398px;top:62px;font-size:230px;transform:scaleX(.53)">${n.title}<span class="red">${n.accent}</span></div>
+  <div class="abs cap" id="ssub" style="left:402px;top:296px;font-size:14px;transform:scaleY(1.15);transform-origin:left top;white-space:nowrap">${n.sub}</div>
+  <div class="abs jp" style="left:1004px;top:120px">${n.jp||''}</div>
+  ${list}
+  <div class="abs rubble"></div>
+  <div class="abs giant z" style="left:120px;top:1118px;font-size:168px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">BOOST NOW</div>
+  <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO ORDER<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">SOCMED BOOST ‹ TIKTOK · INSTAGRAM · FACEBOOK · TELEGRAM · THREADS › ${b.site}</div>
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
+},
 after(kind){
+  if(kind==='smm'){
+    const t=document.getElementById('stitle');let fs=230;while(t.scrollWidth*.53>590&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
+    t.style.top=(62+(230-fs)*.8)+'px';
+    const s=document.getElementById('ssub');let ss=14;while(s.scrollWidth>600&&ss>10){ss-=.5;s.style.fontSize=ss+'px'}
+    return;
+  }
   if(kind!=='news')return;
   const t=document.getElementById('ntitle'), maxW=document.querySelector('.ntab')?620:t.textContent.length>6?680:640;
   let fs=230;while(t.scrollWidth*.53>maxW&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
