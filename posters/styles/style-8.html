@@ -31,6 +31,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
 <script src="../data/socmed.js"></script>
+<script src="../assets/socmed-icons.js"></script>
 <script src="../data/promos.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
@@ -112,7 +113,7 @@ smm(g,b){
       <tr>${th('')}${multi?th('platform'):''}${th('service')}${th('details')}${th('min','right')}${th(tot?'order total':'rm / 1k','right')}</tr>
       ${R.map(r=>`<tr style="height:${rowH}px;${+r[4]===cheapest&&!tot?'background:rgba(223,227,230,.08)':''}">
         <td style="width:40px;padding:0 8px;color:#cfd3d6;border-bottom:1px solid rgba(223,227,230,.25)">${H.icon(r[1])}</td>
-        ${multi?`<td style="font:500 14px 'IBM Plex Mono';letter-spacing:1px;text-transform:uppercase;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[0]}</td>`:''}
+        ${multi?`<td style="font:500 14px 'IBM Plex Mono';letter-spacing:1px;text-transform:uppercase;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${H.pico(r[0],15,'vertical-align:-2px;margin-right:7px')}${r[0]}</td>`:''}
         <td style="font-family:Anton;font-size:26px;letter-spacing:.5px;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[1].toUpperCase()}</td>
         <td style="font:400 13px 'IBM Plex Mono';color:#cfd3d6;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25)">${r[2]}</td>
         <td style="font:400 13px 'IBM Plex Mono';color:#a9b0b5;text-align:right;padding:0 8px;border-bottom:1px solid rgba(223,227,230,.25);white-space:nowrap">${r[3]}</td>
@@ -126,6 +127,10 @@ smm(g,b){
   <div class="abs para" style="left:120px;top:306px;width:840px;text-align:center">${n.caption}</div>
   ${tag(92,352,n.kicker,6)}${coord(60,330,H.num(100,999,3))}${coord(930,330,'-'+H.num(10,99,3))}
   ${table}
+  ${H.picoBg(n,'#dfe3e6',.06,{one:[250,400,580,.07,-8],blend:'screen',z:4,
+     many:[[600,380,300,.06,-10],[120,520,240,.05,12],[700,690,260,.055,8],[350,760,200,.05,-6],[880,520,170,.06,14]]})}
+  <div class="abs" style="left:-60px;top:20px;opacity:.05;transform:rotate(-14deg);pointer-events:none">${H.pico(H.plats(n)[0],240,'display:block','#dfe3e6')}</div>
+  <div class="abs" style="right:-50px;top:1060px;opacity:.05;transform:rotate(12deg);pointer-events:none">${H.pico(H.plats(n).at(-1),220,'display:block','#dfe3e6')}</div>
   ${tag(92,boxTop-44,tot?'cost . scan':'best . price',6)}${coord(930,boxTop-22,H.num(100,999,3))}
   <div class="abs" style="left:60px;top:${boxTop}px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;z-index:5">${n.hi.map(x=>`<div class="pbox" style="padding:8px 14px;justify-content:flex-start;align-items:center;height:84px;gap:14px"><div class="p" style="font-size:40px">${x[0]}</div><div><div class="n">${x[1]}</div><div class="d">${x[2]}</div></div></div>`).join('')}</div>
   <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>

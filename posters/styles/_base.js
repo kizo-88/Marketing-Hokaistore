@@ -31,6 +31,15 @@
         c: '<path d="M4 5h16v11H9l-5 4z"/>', r: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', g: '<path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/>' }[k];
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     },
+    // platform icon (from assets/socmed-icons.js) as an inline svg
+    pico: (name, size, css = "", fill = "currentColor") => { const d = (window.SOCMED_ICONS || {})[String(name).toLowerCase()];
+      return d ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="${css}"><path d="${d}" fill="${fill}"/></svg>` : ""; },
+    // platforms on a socmed poster: the row platforms, or the poster id for a one-platform poster
+    plats: (n) => { const l = [...new Set(n.rows.map((r) => r[0].toLowerCase()).filter(Boolean))]; return l.length ? l : [n.id]; },
+    // faint background platform marks: one big icon for a one-platform poster, a scatter for several
+    picoBg: (n, fill, op, spots) => { const l = H.plats(n);
+      const pos = l.length === 1 ? [spots.one] : spots.many;
+      return pos.slice(0, l.length === 1 ? 1 : pos.length).map((p, i) => `<div class="abs" style="left:${p[0]}px;top:${p[1]}px;opacity:${p[3] || op};transform:rotate(${p[4] || 0}deg);pointer-events:none;z-index:${spots.z || 4};mix-blend-mode:${spots.blend || "normal"}">${H.pico(l.length === 1 ? l[0] : l[i % l.length], p[2], "display:block", fill)}</div>`).join(""); },
     // font size so text of this length fits a width (k = average glyph width / font size)
     fit: (t, max, w, k = 0.55) => Math.min(max, w / (String(t).length * k)),
     // split a price list into n columns

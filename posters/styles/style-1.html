@@ -90,6 +90,7 @@ body{background:#222;width:1080px;height:1350px;overflow:hidden}
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
 <script src="../data/socmed.js"></script>
+<script src="../assets/socmed-icons.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
 <script>
@@ -214,14 +215,14 @@ smm(g,b){
     const half=Math.ceil(R.length/2), rh=Math.floor(700/half);
     const col=(rows,off)=>rows.map((r,i)=>`<div class="srow ${+r[4]===cheapest?'hot':''}" style="grid-template-columns:34px 1fr auto;height:${rh}px;padding-bottom:8px">
       <div class="rn">${H.pad(off+i+1)}</div>
-      <div><div class="pl">${r[0]}</div><div class="nm" style="font-size:24px">${r[1]}</div><div class="dt">${r[2]} · min ${r[3]}</div></div>
+      <div><div class="pl">${H.pico(r[0],12,"vertical-align:-1px;margin-right:5px")}${r[0]}</div><div class="nm" style="font-size:24px">${r[1]}</div><div class="dt">${r[2]} · min ${r[3]}</div></div>
       <div class="pr" style="font-size:44px">${price(r[4])}</div></div>`).join('');
     list=`<div class="abs" style="left:130px;top:350px;width:910px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;background:rgba(243,242,239,.86)">
       <div>${col(R.slice(0,half),0)}</div><div>${col(R.slice(half),half)}</div></div>`;
   }else{
     const rh=n.ex?Math.min(80,560/R.length):Math.min(88,700/R.length);
-    list=`<div class="abs" style="left:130px;top:350px;width:910px;background:rgba(243,242,239,.86)">${R.map((r,i)=>`<div class="srow ${+r[4]===cheapest?'hot':''}" style="grid-template-columns:34px ${multi?'112px ':''}1fr 90px 200px;height:${rh}px;padding-bottom:8px">
-      <div class="rn">${H.pad(i+1)}</div>${multi?`<div class="pl" style="padding-bottom:10px">${r[0]}</div>`:''}
+    list=`<div class="abs" style="left:130px;top:350px;width:910px;background:rgba(243,242,239,.86)">${R.map((r,i)=>`<div class="srow ${+r[4]===cheapest?'hot':''}" style="grid-template-columns:34px ${multi?'132px ':''}1fr 90px 200px;height:${rh}px;padding-bottom:8px">
+      <div class="rn">${H.pad(i+1)}</div>${multi?`<div class="pl" style="padding-bottom:10px">${H.pico(r[0],13,"vertical-align:-2px;margin-right:6px")}${r[0]}</div>`:''}
       <div><div class="nm" style="font-size:25px">${r[1]}</div><div class="dt">${r[2]}</div></div>
       <div class="mn">min ${r[3]}</div>
       <div class="pr" style="font-size:50px">${price(r[4])}</div></div>`).join('')}</div>
@@ -236,10 +237,12 @@ smm(g,b){
   <div class="abs cap red" style="left:138px;top:100px;font-size:14px;transform:scaleY(1.15);transform-origin:left top">${n.heroCap}</div>
   <div class="abs num" style="left:128px;top:124px;font-size:118px">${n.hero}</div>
   <div class="abs formula" style="left:140px;top:262px">RM = rate × qty ÷ 1000</div>
-  <div class="abs giant" id="stitle" style="left:398px;top:62px;font-size:230px;transform:scaleX(.53)">${n.title}<span class="red">${n.accent}</span></div>
+  <div class="abs giant" id="stitle" style="left:398px;top:62px;font-size:230px;transform:scaleX(.53);white-space:nowrap">${n.title}<span class="red">${n.accent}</span></div>
   <div class="abs cap" id="ssub" style="left:402px;top:296px;font-size:14px;transform:scaleY(1.15);transform-origin:left top;white-space:nowrap">${n.sub}</div>
   <div class="abs jp" style="left:1004px;top:120px">${n.jp||''}</div>
   ${list}
+  ${H.picoBg(n,'#141a2a',.07,{one:[470,330,700,.05,-10],blend:'multiply',z:4,
+     many:[[640,360,330,.07,-12],[150,560,260,.06,10],[700,760,280,.06,8],[330,880,220,.055,-6],[860,600,190,.06,14]]})}
   <div class="abs rubble"></div>
   <div class="abs giant z" style="left:120px;top:1118px;font-size:168px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">BOOST NOW</div>
   <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
