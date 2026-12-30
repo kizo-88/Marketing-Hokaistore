@@ -1,0 +1,41 @@
+// DRAFT, NOT USED: this was a first take that made MLBB diamond posters for each platform.
+// The social media boosting posters need the real boosting prices from hokaistore.com first.
+// 10 social-media boost posters. Prices are real, copied from hokaistore.com/games/mlglobal
+// (MLBB Global, screenshots of 12 Dec 2026, same as data/games.js). Re-check before posting.
+window.PRICE_DATE = "12 DEC 2026";
+window.SOCMED = [
+  { id: "top-picks", style: 1, w: 1080, h: 1350, platform: "Instagram · Facebook feed · Threads (4:5)",
+    num: "10", t1: "TOP", t2: "PICKS", kicker: "MLBB GLOBAL · DIAMOND PRICE", hero: "noir",
+    rows: [["55 ◆","","RM4.40"],["86 ◆","","RM6.40"],["172 ◆","","RM12.70"],["257 ◆","","RM18.55"],["344 ◆","","RM24.35"],
+           ["514 ◆","","RM35.55"],["706 ◆","","RM47.95"],["1050 ◆","","RM72.35"],["2195 ◆","","RM138.75"],["5532 ◆","","RM342.70"]] },
+  { id: "weekly-elite", style: 8, w: 1080, h: 1920, platform: "TikTok · IG Story · FB Story · WhatsApp Status · YT Shorts (9:16)",
+    corners: ["WEEKLY", "ELITE", "MLBB", "HOKAISTORE"], title: "RM4.40", sub: "weekly elite pack", hero: "wind",
+    rows: [["weekly","","RM7.95"],["monthly elite","","RM20.40"],["twilight pass","","RM40.15"]] },
+  { id: "under-rm20", style: 1, w: 1080, h: 1080, platform: "Facebook · Instagram · Telegram · X (1:1)",
+    num: "20", t1: "UNDER", t2: "RM20", kicker: "MLBB GLOBAL · BUDGET PACKS", hero: "gold",
+    rows: [["Weekly Elite Pack","","RM4.40"],["55 ◆","","RM4.40"],["86 ◆","","RM6.40"],["Weekly","","RM7.95"],["165 ◆","","RM12.15"],
+           ["172 ◆","","RM12.70"],["257 ◆","","RM18.55"],["275 ◆","","RM19.60"],["2 Weekly + 55","","RM19.95"]] },
+  { id: "double-1900", style: 8, w: 1600, h: 900, platform: "X / Twitter · Facebook link post · LinkedIn (16:9)",
+    corners: ["2X", "BONUS", "MLBB", "HOKAISTORE"], title: "2X · 1900", sub: "950 + 950 diamonds", price: "RM72.80", hero: "void",
+    compare: "regular 1928 ◆ = RM126.70" },
+  { id: "pass-list", style: 1, w: 1080, h: 1920, platform: "TikTok · IG Story · FB Story · WhatsApp Status (9:16)",
+    num: "07", t1: "PASS", t2: "LIST", kicker: "MLBB GLOBAL · PASSES & PROMO", hero: "crimson",
+    rows: [["Weekly Elite Pack","","RM4.40"],["Weekly","","RM7.95"],["2 Weekly + 55","","RM19.95"],["Weekly + 165","","RM20.10"],
+           ["Monthly Elite Pack","","RM20.40"],["Weekly + 172","","RM20.65"],["Twilight Pass","","RM40.15"]] },
+  { id: "sultan-packs", style: 8, w: 1080, h: 1350, platform: "Instagram · Facebook feed · Threads (4:5)",
+    corners: ["SULTAN", "PACKS", "MLBB", "HOKAISTORE"], title: "SULTAN", sub: "big diamond packs", hero: "noir",
+    rows: [["5532 ◆","","RM342.70"],["9288 ◆","RM6.13 / 100◆","RM569.45"],["14820 ◆","","RM912.15"],["18576 ◆","RM6.13 / 100◆","RM1138.90"],
+           ["37152 ◆","RM6.13 / 100◆","RM2277.80"],["65016 ◆","RM6.13 / 100◆","RM3986.10"]] },
+  { id: "three-steps", style: 1, w: 1280, h: 720, platform: "YouTube community / thumbnail · Facebook cover (16:9)",
+    num: "03", t1: "STEPS", t2: "TO TOP UP", kicker: "MLBB GLOBAL · FROM RM4.40", hero: "crimson",
+    steps: ["Go to hokaistore.com", "Pick a package, enter User ID + Zone ID", "Pay online. Diamonds land in minutes"] },
+  { id: "value-ladder", style: 8, w: 1080, h: 1080, platform: "Facebook · Instagram · Telegram · X (1:1)",
+    corners: ["MORE", "VALUE", "MLBB", "HOKAISTORE"], title: "MORE ◆ LESS RM", sub: "price per 100 diamonds", hero: "teal",
+    rows: [["55 ◆ · RM4.40","","RM8.00"],["257 ◆ · RM18.55","","RM7.22"],["1050 ◆ · RM72.35","","RM6.89"],["2195 ◆ · RM138.75","","RM6.32"],["9288 ◆ · RM569.45","","RM6.13"]] },
+  { id: "payday", style: 8, w: 1080, h: 1920, platform: "TikTok · IG Story · FB Story · WhatsApp Status (9:16)",
+    corners: ["GAJI", "MASUK", "MLBB", "HOKAISTORE"], title: "GAJI MASUK", sub: "payday top up", hero: "gold",
+    rows: [["344 ◆","","RM24.35"],["514 ◆","","RM35.55"],["706 ◆","","RM47.95"],["1050 ◆","","RM72.35"],["1412 ◆","","RM95.95"],["2195 ◆","","RM138.75"],["twilight pass","","RM40.15"]] },
+  { id: "budget-guide", style: 1, w: 1080, h: 1350, platform: "Instagram · Facebook feed · Threads (4:5)",
+    num: "04", t1: "BUDGET", t2: "GUIDE", kicker: "MLBB GLOBAL · MOST DIAMONDS PER BUDGET", hero: "teal",
+    budget: [["RM50", "706 ◆", "RM47.95"], ["RM100", "1412 ◆", "RM95.95"], ["RM200", "3073 ◆", "RM196.25"], ["RM500", "7727 ◆", "RM478.90"]] },
+];
