@@ -26,11 +26,29 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 .pbox .d{font:400 12px 'IBM Plex Mono';color:#a9b0b5}
 .pbox .p{font-family:Anton;font-size:44px;line-height:1}
 .pbox .p small{font:400 14px 'IBM Plex Mono';color:#a9b0b5;margin-left:3px}
+.pk{position:absolute;top:392px;width:309px;height:670px;border:1.5px solid #dfe3e6;background:rgba(24,25,27,.82);padding:16px 18px;display:flex;flex-direction:column;z-index:5}
+.pk.mid{background:#eceff2;color:#18191b}
+.pk .ti{font:400 14px 'IBM Plex Mono';color:#a9b0b5;text-transform:lowercase}
+.pk.mid .ti{color:#555}
+.pk .tp{font-family:Anton;font-size:84px;line-height:1;margin-top:8px;white-space:nowrap}
+.pk .tp small{display:block;font:400 14px 'IBM Plex Mono';color:#a9b0b5;margin-top:4px}
+.pk.mid .tp small{color:#555}
+.pk .lim{border:1.5px solid currentColor;font:500 15px 'IBM Plex Mono';padding:6px 10px;margin:12px 0 4px;text-align:center}
+.pk .gh{font:400 12px 'IBM Plex Mono';color:#a9b0b5;border-bottom:1.5px solid currentColor;padding:10px 0 3px;margin-bottom:2px}
+.pk.mid .gh{color:#555}
+.pk .it{display:flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid rgba(223,227,230,.22)}
+.pk.mid .it{border-bottom-color:rgba(24,25,27,.2)}
+.pk .it b{font-family:Anton;font-weight:400;font-size:28px;line-height:1;min-width:64px}
+.pk .it span{font:400 14px 'IBM Plex Mono';text-transform:lowercase}
+.pk .tot{font:400 14px 'IBM Plex Mono';line-height:1.55;padding-top:3px}.pk .tot b{font-family:Anton;font-weight:400;font-size:20px;margin-right:5px}
+.pk .ft{margin-top:auto;font:400 12px 'IBM Plex Mono';color:#a9b0b5;line-height:1.5}
+.pk.mid .ft{color:#555}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
 <script src="../data/news.js"></script>
 <script src="../data/socmed.js"></script>
+<script src="../data/packs.js"></script>
 <script src="../assets/socmed-icons.js"></script>
 <script src="../data/promos.js"></script>
 <script src="../assets/mark-data.js"></script>
@@ -102,6 +120,33 @@ news(g,b){
   <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
     <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
     <div class="coord" style="line-height:1.6">scan . buy<br>${b.site}</div></div>`;
+},
+pack(g,b){
+  const n=H.news(), T=n.tiers;
+  const item=x=>`<div class="it"><span style="display:flex">${H.icon(x[1],18)}</span><b>${H.qty(x[0])}</b><span>${x[1]}</span></div>`;
+  const cols=T.map((t,i)=>`<div class="pk${i===1?' mid':''}" style="left:${60+i*325.5}px">
+    <div class="ti">${H.pad(i+1)} . ${t.name}</div>
+    <div class="tp">RM${t.price}<small>/ month</small></div>
+    <div class="lim">max ${t.posts} posts / month</div>
+    <div class="gh">every post gets</div>${t.per.map(item).join('')}
+    <div class="gh">every month</div>${(t.once||[]).map(item).join('')}
+    <div class="gh">a month in total</div><div class="tot">${t.per.map(x=>`<b>${H.qty(x[0]*t.posts)}</b> ${x[1].toLowerCase()}`).concat((t.once||[]).map(x=>`<b>${H.qty(x[0])}</b> ${x[1].toLowerCase()}`)).join('<br>')}</div>
+    <div class="ft">${t.posts} posts boosted · 30 days<br>send each link as you post</div></div>`).join('');
+  return `${arcs()}${corners(n.tags)}
+  <div class="abs" style="left:240px;top:420px;opacity:.07;transform:rotate(-8deg);pointer-events:none;mix-blend-mode:screen">${H.pico(n.platform,600,'display:block','#dfe3e6')}</div>
+  <div class="abs" style="left:-60px;top:20px;opacity:.05;transform:rotate(-14deg);pointer-events:none">${H.pico(n.platform,240,'display:block','#dfe3e6')}</div>
+  <div class="abs" style="right:-50px;top:1060px;opacity:.05;transform:rotate(12deg);pointer-events:none">${H.pico(n.platform,220,'display:block','#dfe3e6')}</div>
+  <div class="abs title" style="left:0;width:1080px;text-align:center;top:92px;font-size:${H.fit(n.title,170,960,.46)}px">${n.title}</div>
+  <div class="abs sig" style="left:740px;top:214px;transform:rotate(-8deg)">by hokaistore</div>
+  <div class="abs" style="left:0;width:1080px;text-align:center;top:262px"><span class="tag" style="font-size:${H.fit(n.sub,17,900,.6)}px">${n.sub}</span></div>
+  <div class="abs para" style="left:120px;top:306px;width:840px;text-align:center">${n.caption}</div>
+  ${tag(92,372,n.kicker,6)}${coord(60,350,H.num(100,999,3))}${coord(930,350,'-'+H.num(10,99,3))}
+  ${cols}
+  <div class="abs" style="left:60px;top:1100px;font-family:Anton;font-size:64px;line-height:1;letter-spacing:1px">BUY ON HOKAISTORE.COM</div>
+  <div class="abs coord" style="left:62px;top:1176px;line-height:1.6">monthly . boost · max posts per month<br>pick . pay . post · ${b.site}</div>
+  <div class="abs" style="left:800px;top:1096px;display:flex;gap:12px;align-items:center;z-index:6">
+    <div class="qr" style="width:100px"><img src="${b.qrSite}"></div>
+    <div class="coord" style="line-height:1.6">scan . order<br>${b.site}</div></div>`;
 },
 smm(g,b){
   const n=H.news(), R=n.rows, multi=R.some(r=>r[0]), tot=!!n.table;

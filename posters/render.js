@@ -5,6 +5,7 @@
 //   node posters/render.js news [ids]  -> news posters (style per item) into final/news/
 //   node posters/render.js promo [ids] -> one poster per game into final/games/
 //   node posters/render.js socmed [ids] -> social media boosting posters into final/socmed/
+//   node posters/render.js pack [ids]   -> monthly boost pack posters into final/monthly/
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("fs");
@@ -19,6 +20,7 @@ const [sArg = "all", gArg = "all"] = process.argv.slice(2);
 if (sArg === "news") return renderNews(gArg);
 if (sArg === "promo") return renderNews(gArg, "promo");
 if (sArg === "socmed") return renderNews(gArg, "socmed");
+if (sArg === "pack") return renderNews(gArg, "pack");
 const styles = sArg === "all" ? allStyles : sArg.split(",").map(Number);
 const games = gArg === "all" ? allGames : gArg.split(",");
 
@@ -49,16 +51,17 @@ async function renderNews(arg, set = "news") {
   require("vm").runInNewContext(fs.readFileSync(path.join(root, "data/news.js"), "utf8"), sb);
   if (set === "promo") require("vm").runInNewContext(fs.readFileSync(path.join(root, "data/promos.js"), "utf8"), sb);
   if (set === "socmed") require("vm").runInNewContext(fs.readFileSync(path.join(root, "data/socmed.js"), "utf8"), sb);
-  const L = set === "promo" ? sb.window.PROMOS : set === "socmed" ? sb.window.SOCMED : sb.window.NEWS;
+  if (set === "pack") require("vm").runInNewContext(fs.readFileSync(path.join(root, "data/packs.js"), "utf8"), sb);
+  const L = { promo: sb.window.PROMOS, socmed: sb.window.SOCMED, pack: sb.window.PACKS }[set] || sb.window.NEWS;
   const all = L.map((n) => n.id);
   const ids = arg === "all" ? all : arg.split(",");
-  const outDir = path.join(root, "final", set === "promo" ? "games" : set === "socmed" ? "socmed" : "news");
+  const outDir = path.join(root, "final", { promo: "games", socmed: "socmed", pack: "monthly" }[set] || "news");
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   page.on("pageerror", (e) => console.error("  page error:", e.message));
   for (const id of ids) {
-    await page.goto("file://" + path.join(root, "styles", `style-${L.find((n) => n.id === id).style || 1}.html`) + `?kind=${set === "socmed" ? "smm" : "news"}&set=${set}&id=${id}`);
+    await page.goto("file://" + path.join(root, "styles", `style-${L.find((n) => n.id === id).style || 1}.html`) + `?kind=${{ socmed: "smm", pack: "pack" }[set] || "news"}&set=${set}&id=${id}`);
     await page.waitForSelector("body[data-ready='1']", { timeout: 60000 });
     await page.waitForTimeout(300);
     const file = path.join(outDir, `${String(all.indexOf(id) + 1).padStart(2, "0")}-${id}.png`);
