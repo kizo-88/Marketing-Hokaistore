@@ -17,7 +17,7 @@
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
     },
     // news posters: current item from ?id=, and a framed image (blurred fill + contained picture)
-    news: () => { const q = new URLSearchParams(location.search); const set = q.get("set"); const L = set === "promo" ? window.PROMOS : set === "socmed" ? window.SOCMED : set === "pack" ? window.PACKS : window.NEWS;
+    news: () => { const q = new URLSearchParams(location.search); const set = q.get("set"); const L = set === "promo" ? window.PROMOS : set === "socmed" ? window.SOCMED : set === "pack" ? window.PACKS : set === "launch" ? window.LAUNCH : window.NEWS;
       const n = L.find((x) => x.id === q.get("id")) || L[0];
       n.idx = L.indexOf(n) + 1; n.src = "../assets/" + (n.dir || "news") + "/" + (n.img || n.art); return n; },
     nimg: (n, bg = "blur(26px) brightness(.5) saturate(1.2)", fg = "") => `<img src="${n.src}" style="position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:${bg}"><img src="${n.src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:${n.cover ? "cover" : "contain"};object-position:${n.fit || "50% 50%"};${fg}">`,
@@ -31,6 +31,8 @@
         c: '<path d="M4 5h16v11H9l-5 4z"/>', r: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', g: '<path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/>' }[k];
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     },
+    // Robux-style coin: hexagon with a square hole (drawn here, not a copied asset)
+    robux: (size, fill = "currentColor", css = "") => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="${css}"><path fill-rule="evenodd" d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8z M8.6 8.6h6.8v6.8H8.6z" fill="${fill}" stroke="${fill}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
     // 5000 -> 5K, 250 -> 250
     qty: (q) => (q >= 1000 ? (q / 1000) + "K" : String(q)),
     // platform icon (from assets/socmed-icons.js) as an inline svg

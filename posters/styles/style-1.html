@@ -71,6 +71,16 @@ body{background:#222;width:1080px;height:1350px;overflow:hidden}
 .ntab td.b{font-family:Anton;font-size:26px}
 .ntab td.s{font-family:'Libre Caslon Text';font-size:15px;color:#444}
 .nbox{border:1.5px solid #111;background:rgba(243,242,239,.9);padding:12px 14px;text-align:center}
+/* new game launch */
+.rbx{position:absolute;width:291px;height:128px;border:1.5px solid #111;background:rgba(243,242,239,.86);padding:14px 16px 12px}
+.rbx .am{display:flex;align-items:center;gap:10px}
+.rbx .am b{font-family:Anton;font-weight:400;font-size:50px;line-height:1;color:#141a2a}
+.rbx .am i{font:600 14px Oswald;font-style:normal;letter-spacing:1.5px;text-transform:uppercase;color:#141a2a;align-self:flex-end;padding-bottom:6px}
+.rbx .lv{position:absolute;right:10px;top:10px;background:#e1251b;color:#fff;font:600 11px Oswald;letter-spacing:1.5px;padding:2px 7px}
+.rbx .pr{position:absolute;right:16px;bottom:10px;font-family:Anton;font-size:40px;line-height:1;color:#e1251b}
+.rbx .pr sup{font:500 17px Oswald;vertical-align:top;position:relative;top:4px;margin-right:2px}
+.rbx .rt{position:absolute;left:16px;bottom:14px;font:italic 13px 'Libre Caslon Text';color:#666}
+.rbx.big{background:#141a2a;border-color:#141a2a}.rbx.big .am b,.rbx.big .am i{color:#f3f2ef}.rbx.big .rt{color:#b9bcc4}
 /* monthly packs */
 .pk{position:absolute;top:356px;width:291px;height:740px;border:1.5px solid #111;background:rgba(243,242,239,.8);padding:18px 18px 14px;display:flex;flex-direction:column}
 .pk.mid{background:#141a2a;color:#f3f2ef;border-color:#141a2a}
@@ -108,6 +118,7 @@ body{background:#222;width:1080px;height:1350px;overflow:hidden}
 <script src="../data/news.js"></script>
 <script src="../data/socmed.js"></script>
 <script src="../data/packs.js"></script>
+<script src="../data/launch.js"></script>
 <script src="../assets/socmed-icons.js"></script>
 <script src="../assets/mark-data.js"></script>
 <script src="_base.js"></script>
@@ -224,6 +235,37 @@ news(g,b){
   <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">MOBILE LEGENDS ‹ ${n.kicker} › ${b.site} › WA ${b.wa}</div>
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
 },
+launch(g,b){
+  const n=H.news(), P=n.packages, logo=(f,sz,css='')=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="${css}"><path d="${n.logo}" fill="${f}"/></svg>`;
+  const cards=P.map((p,i)=>{const c=i%3,r=Math.floor(i/3),big=i===P.length-1;
+    return `<div class="rbx${big?' big':''}" style="left:${130+c*309.5}px;top:${356+r*144}px">
+      <div class="lv">LIVE</div>
+      <div class="am">${H.robux(34,big?'#f3f2ef':'#141a2a')}<b>${p[0].toLocaleString('en')}</b><i>${n.unit}</i></div>
+      <div class="rt">RM${(parseFloat(p[1].slice(2))/p[0]*100).toFixed(2)} / 100</div>
+      <div class="pr"><sup>RM</sup>${p[1].slice(2)}</div></div>`}).join('');
+  const coins=[[860,150,90,-12],[1000,300,46,18],[60,1010,70,10],[560,1040,54,-20],[990,1000,64,8],[300,250,40,14]].map(c=>`<div class="abs" style="left:${c[0]}px;top:${c[1]}px;opacity:.07;transform:rotate(${c[3]}deg);pointer-events:none">${H.robux(c[2],'#141a2a','display:block')}</div>`).join('');
+  return `${frame()}
+  ${orbits([[880,260,220],[220,1000,230],[600,150,150]],[[690,95,'050.005.000'],[1010,470,''],[420,1190,'']])}
+  <div class="abs" style="left:330px;top:300px;opacity:.06;transform:rotate(-6deg);mix-blend-mode:multiply;pointer-events:none">${logo('#141a2a',820,'display:block')}</div>
+  ${coins}
+  <div class="abs dash-h" style="top:334px"></div><div class="abs dash-v" style="left:376px;top:96px;height:238px"></div>
+  <div class="abs" style="left:140px;top:64px;font-size:17px">${n.kicker}</div>
+  <div class="abs" style="left:138px;top:104px;display:flex;align-items:center;gap:16px">${logo('#141a2a',112)}<div>
+    <div class="ntag" style="position:static;display:inline-block">NEW</div>
+    <div class="cap red" style="font-size:14px;margin-top:8px;transform:scaleY(1.15);transform-origin:left top">GAME ADDED</div></div></div>
+  <div class="abs" style="left:140px;top:250px;display:flex;align-items:center;gap:8px">${H.robux(22,'#e1251b')}<span class="formula" style="position:static">from ${P[0][1]} · ${P.length} packs</span></div>
+  <div class="abs giant" id="stitle" style="left:398px;top:62px;font-size:230px;transform:scaleX(.53);white-space:nowrap">${n.name.slice(0,3)}<span class="red">${n.name.slice(3)}</span></div>
+  <div class="abs cap" id="ssub" style="left:402px;top:296px;font-size:14px;transform:scaleY(1.15);transform-origin:left top;white-space:nowrap">${n.sub}</div>
+  <div class="abs jp" style="left:1004px;top:120px">${n.jp||''}</div>
+  ${cards}
+  <div class="abs rubble"></div>
+  <div class="abs giant z" style="left:120px;top:1140px;font-size:146px;transform:scaleX(.6);color:#e1251b;white-space:nowrap">TOP UP NOW</div>
+  <div class="abs z" style="right:40px;top:1176px;display:flex;gap:14px;align-items:center;z-index:5">
+    <div style="text-align:right;color:#f3f2ef;font-family:Oswald;font-size:15px;line-height:1.3">SCAN TO BUY<br><span style="font-family:Anton;font-size:24px">${b.site.toUpperCase()}</span></div>
+    <div class="qr" style="width:96px"><img src="${b.qrSite}"></div></div>
+  <div class="abs ticker z" style="left:0;width:1080px;text-align:center;top:1300px">${n.name} ‹ NEW GAME · ${n.unit.toUpperCase()} TOP UP › ${b.site}</div>
+  <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
+},
 pack(g,b){
   const n=H.news(), T=n.tiers, low=Math.min(...T.map(t=>t.price)), rom=['I','II','III','IV'];
   const item=(x,mid)=>`<div class="it"><span style="color:${mid?'#f3f2ef':'#141a2a'};display:flex">${H.icon(x[1],18)}</span><b>${H.qty(x[0])}</b><span>${x[1]}</span></div>`;
@@ -301,8 +343,8 @@ smm(g,b){
   <div class="abs bars" style="right:40px;top:28px"><i style="width:84px"></i><i style="width:84px"></i></div>`;
 },
 after(kind){
-  if(kind==='smm'||kind==='pack'){
-    const t=document.getElementById('stitle');let fs=kind==='pack'?200:230;t.style.fontSize=fs+'px';while(t.scrollWidth*.53>590&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
+  if(kind==='smm'||kind==='pack'||kind==='launch'){
+    const t=document.getElementById('stitle');let fs=kind==='pack'?200:kind==='launch'?186:230;t.style.fontSize=fs+'px';while(t.scrollWidth*.53>590&&fs>80){fs-=4;t.style.fontSize=fs+'px'}
     t.style.top=(62+(230-fs)*.8)+'px';
     const s=document.getElementById('ssub');let ss=14;while(s.scrollWidth>600&&ss>10){ss-=.5;s.style.fontSize=ss+'px'}
     return;
