@@ -34,6 +34,12 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 .prow .d{font:600 12px 'Chakra Petch';letter-spacing:2px;margin-top:4px;text-transform:uppercase}
 .prow .p{font-family:Anton;font-size:48px;line-height:.9}
 .prow .p small{font-size:18px;margin-left:3px}
+.ofr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;background:#141414;color:#f3f0ea;padding:10px 16px;height:82px;margin-bottom:10px}
+.ofr .ol{font-family:'Playfair Display';font-weight:900;font-size:24px;text-transform:uppercase;line-height:1;color:var(--o2)}
+.ofr .on{font:600 11px 'Chakra Petch';letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-top:6px}
+.ofr .ob{font:600 10px 'Chakra Petch';letter-spacing:2px;color:#bbb;text-align:right;line-height:1.2}
+.ofr .ob b{display:block;font:400 30px Anton;letter-spacing:0;color:#f3f0ea;margin-top:2px}
+.ofr .op{font-family:Anton;font-size:40px;line-height:1;color:var(--o);padding-left:14px;border-left:1.5px solid #444}
 </style></head>
 <body><div id="poster"></div>
 <script src="../data/games.js"></script>
@@ -95,18 +101,20 @@ front(g,b){
   </div>`;
 },
 news(g,b){
-  const n=H.news();
+  const n=H.news(), tw=n.offer?500:600;
+  const dia=`<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
+  const offer=n.offer?`<div class="abs" style="left:560px;top:146px;width:400px">${n.offer.map(o=>`<div class="ofr"><div><div class="ol">${o[0]}</div><div class="on">pass · ${o[1]} ${dia}</div></div><div class="ob">TOP UP<b>${o[2]} <span style="color:var(--o)">${dia}</span></b></div><div class="op">${o[3]}</div></div>`).join('')}</div>`:'';
   return `<div class="abs opanel" style="left:30px;top:40px;width:990px;height:340px;${chamfer(30)}">
     <div class="abs lab" style="left:120px;top:26px">${b.name} · ${n.kicker}</div>
     <div class="abs" style="left:110px;top:44px;width:300px;height:1.5px;background:#141414"></div>
-    <div class="abs ghost" style="left:34px;top:62px;font-size:${H.fit(n.title,150,600,.62)}px;color:#141414;opacity:.35;white-space:nowrap">${n.title}</div>
-    <div class="abs ser" style="left:30px;top:84px;font-size:${H.fit(n.title,150,600,.62)}px;white-space:nowrap">${n.title}</div>
+    <div class="abs ghost" style="left:34px;top:62px;font-size:${H.fit(n.title,150,tw,.62)}px;color:#141414;opacity:.35;white-space:nowrap">${n.title}</div>
+    <div class="abs ser" style="left:30px;top:84px;font-size:${H.fit(n.title,150,tw,.62)}px;white-space:nowrap">${n.title}</div>
     <div class="abs" style="left:30px;top:252px"><span class="boxlab" style="font-size:${H.fit(n.sub,17,560,.62)}px">${n.sub}</span></div>
     <div class="abs" style="right:30px;top:40px;width:90px;height:90px;border-radius:50%;background:#55555a;display:flex;align-items:center;justify-content:center;font:900 40px 'Playfair Display';color:var(--o)">${H.pad(n.idx)}</div>
-    <div class="abs ser" style="left:690px;top:150px;font-size:30px">${n.tag}</div>
-    <div class="abs tiny" style="left:690px;top:192px;width:270px;font-size:12.5px">${n.caption}</div>
+    ${n.offer?`<div class="abs ser" style="left:560px;top:106px;font-size:26px">${n.tag} · PRICE</div>`+offer:`<div class="abs ser" style="left:690px;top:150px;font-size:30px">${n.tag}</div>
+    <div class="abs tiny" style="left:690px;top:192px;width:270px;font-size:12.5px">${n.caption}</div>`}
     <div class="abs" style="left:30px;bottom:26px"><span class="dpill"></span><span class="dpill"></span></div>
-    <div class="abs" style="right:30px;bottom:26px;width:42px;height:42px;border-radius:50%;background:#141414"></div>
+    ${n.offer?'':'<div class="abs" style="right:30px;bottom:26px;width:42px;height:42px;border-radius:50%;background:#141414"></div>'}
   </div>
   <div class="abs checker" style="left:30px;top:394px;width:990px;height:30px"></div>
   <div class="abs frame" style="left:30px;top:438px;width:990px;height:640px;background:#121214;overflow:hidden;${chamfer(22)}">

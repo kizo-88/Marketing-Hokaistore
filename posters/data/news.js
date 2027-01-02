@@ -62,4 +62,9 @@ window.NEWS = [
     caption: "Miya “Modena Butterfly” Revamped Legend Skin [Display Model].", img: "miya.jpg", cover: true, jp: "蝶" },
   { id: "miya-effects", style: 5, title: "MIYA", sub: "“Modena Butterfly” · 2nd Form Skill Effects", tag: "LEGEND", kicker: "LEAK · SKILL EFFECTS",
     caption: "Miya “Modena Butterfly” Revamped Legend Skin 2nd Form [Skill Effects].", img: "miya-effects.jpg", jp: "蝶" },
+  { id: "freya-m8", style: 3, title: "FREYA M8", sub: "M8 Pass · Freya M8 Skin", tag: "M8 PASS", kicker: "M8 PASS · TOP UP GUIDE",
+    caption: "Get the M8 Pass with the right diamond top up: 397 diamonds for the M8 Pass, 716 diamonds for the M8 Pass Plus.",
+    img: "freya-m8.jpg", cover: true, fit: "50% 45%", nopill: true, jp: "M8",
+    // offer cards: [name, pass price in diamonds, diamonds to top up, price]
+    offer: [["M8 Pass", 399, 397, "RM30.30"], ["M8 Pass Plus", 699, 716, "RM54.10"]] },
 ];
