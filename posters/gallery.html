@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HokaiStore poster styles</title>
+<meta name="claude:search" content="A gallery of eight numbered poster styles for HokaiStore game top-up posts. Each style shows a front poster and a price-list poster for Mobile Legends next to the reference design it copies. Tap a poster to see it full size and use the button to copy the style number for your next request. Looks like a dark lookbook or style picker.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1efe9,#121214);--panel:light-dark(#ffffff,#1c1c1f);--ink:light-dark(#151517,#f2f1ee);--mute:light-dark(#5d5b57,#a9a7a2);--line:light-dark(#d9d5cc,#2e2e33);--acc:#e8462b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:40px 20px 26px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font:400 clamp(40px,6vw,64px)/1 Anton,sans-serif;margin:0;letter-spacing:.5px}
+header p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.how b{color:var(--acc)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;max-width:1240px;margin:0 auto;padding:10px 20px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+nav a span{font-family:Anton;font-size:17px;color:var(--acc)}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1240px;margin:0 auto;padding:10px 20px 60px}
+section{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.meta .n{font:400 110px/.85 Anton,sans-serif;color:var(--acc)}
+.meta h2{font:700 26px/1.1 Archivo;margin:12px 0 6px}
+.meta p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.ref{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;padding:0;background:none;width:100%}
+.ref img{display:block;width:100%;height:150px;object-fit:cover}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 16px}
+button.pick{font:700 16px Archivo;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 16px;min-height:44px;width:100%;cursor:pointer}
+button.pick:focus-visible,.ref:focus-visible,.pair button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pair button{padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit}
+.pair img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pair small{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+#lb{position:fixed;inset:0;background:rgba(8,8,10,.92);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:15px;display:none;z-index:30;max-width:90vw}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
+@media(max-width:760px){header{grid-template-columns:1fr}section{grid-template-columns:1fr}.meta .n{font-size:80px}.pair{gap:10px}}
+</style></head>
+<body>
+<header>
+  <div><h1>Pick a poster style</h1>
+  <p>Eight styles, each copied from one of your reference designs. Every style has two posters: a front poster for the game and a price-list poster for its packages. The samples use Mobile Legends with your Joki Rank prices.</p></div>
+  <div class="how">Tell me the number in chat, for example <b>"use style 3"</b>, and I'll make the front and package posters for every game in that style. Tap a poster to see it full size.</div>
+</header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main id="list"></main>
+<footer>Samples: hero art from the official Mobile Legends site, prices from the Joki Rank list. Diamond and EA FC price lists will be added once you send them.</footer>
+<div id="lb" role="dialog" aria-label="Full size poster"><img alt=""></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const S=[
+ ["Editorial War","White editorial page with rulers, orbit lines, red formulas, a giant condensed serif title and a black-and-white hero."],
+ ["Purple HUD","Sci-fi frame with purple binary digits, target rings and a dark nameplate card with a heavy italic title."],
+ ["Fire Dossier","Orange file panel on the left, tall flame-lit art column on the right, checker strip and outline lettering."],
+ ["Rose Editorial","Muted rose magazine grid: big serif title, number box, sepia-toned scene and small info panels."],
+ ["Living Shadow","Black and chrome triptych: side panels, a centre panel with ring lines and a chrome serif banner."],
+ ["Grunge Vision","Paper collage with ink splatter, purple washes, pencil-sketch hero, code logs and huge thin numbers."],
+ ["Teal HUD","The style 2 frame in teal with clean sans-serif type, like the Kai reference."],
+ ["X-Ray Infographic","Dark infographic: x-ray hero with callout tags, zoom boxes, coordinates and a big condensed headline."]];
+const list=document.getElementById('list'),nav=document.getElementById('nav');
+nav.innerHTML=S.map((s,i)=>`<a href="#style-${i+1}" data-n="${i+1}"><span>${i+1}</span>${s[0]}</a>`).join('');
+list.innerHTML=S.map((s,i)=>{const n=i+1;return `<section id="style-${n}">
+  <div class="meta"><div class="n">${n}</div><h2>${s[0]}</h2><p>${s[1]}</p>
+    <button class="ref" data-src="refs/style-${n}.jpg" aria-label="Open reference for style ${n}"><img src="refs/style-${n}.jpg" alt="Reference design for style ${n}" loading="lazy"></button>
+    <div class="cap">Your reference</div>
+    <button class="pick" data-n="${n}">Choose style ${n}</button></div>
+  <div class="pair">
+    <button data-src="preview/style-${n}-front.jpg"><img src="preview/style-${n}-front.jpg" alt="Style ${n} front poster" loading="lazy"><small>Poster 1 · front</small></button>
+    <button data-src="preview/style-${n}-packages.jpg"><img src="preview/style-${n}-packages.jpg" alt="Style ${n} package poster" loading="lazy"><small>Poster 2 · packages</small></button>
+  </div></section>`}).join('');
+const lb=document.getElementById('lb'),toast=document.getElementById('toast');
+let tt;
+const say=(t)=>{toast.textContent=t;toast.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toast.style.display='none',3200)};
+document.addEventListener('click',async e=>{
+  const z=e.target.closest('[data-src]');
+  if(z){lb.querySelector('img').src=z.dataset.src;lb.classList.add('open');return}
+  const p=e.target.closest('.pick');
+  if(p){const t=`use style ${p.dataset.n}`;try{await navigator.clipboard.writeText(t);say(`Copied "${t}". Paste it in the chat.`)}catch(_){say(`Type "${t}" in the chat.`)}}
+});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const mark=()=>{const h=location.hash.replace('#style-','');nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.n===h))};
+addEventListener('hashchange',mark);mark();
+}
+</script>
+</body></html>
